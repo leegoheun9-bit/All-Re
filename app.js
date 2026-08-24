@@ -287,6 +287,26 @@ const DEFAULT_SITES = [
         domainExpires: "2027-09-10",
         sslExpires: "2027-09-10",
         gaId: "G-AIOSCOREK"
+    },
+    {
+        id: "aegissecai-xyz",
+        name: "AegisSec AI (이지스섹 AI)",
+        url: "https://aegissecai.xyz",
+        category: "ai",
+        status: "active",
+        desc: "AI 웹사이트 비침해(Passive) 보안 진단 및 원클릭 패치 솔루션. 서버 부하 없이 실시간 SSL, 보안 헤더, 쿠키, DNS 취약점을 진단하고 Nginx/Apache 맞춤 원클릭 조치 코드 및 보안 진단서 리포트를 제공합니다.",
+        tags: ["Security AI", "Passive Scan", "SSL & Header Audit", "Auto Patch", "Web Security"],
+        dateAdded: "2026-08-24T12:45:00Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        askingPrice: "$35k",
+        niche: "AI Web Security & Auto Patch",
+        logoIcon: "🛡️",
+        founderName: "Vitalii Dodonov",
+        momGrowth: 0,
+        domainExpires: "2027-08-24",
+        sslExpires: "2027-08-24",
+        gaId: "G-AEGISSECAI"
     }
 ];
 
@@ -339,7 +359,7 @@ function loadSites() {
                 if (existingIndex === -1) {
                     sites.push({ ...defaultSite });
                     needsSave = true;
-                } else if (["pharmgenix-xyz", "voxiai-xyz", "voiscely-xyz", "callock-ai-kr", "aioscore-kr"].includes(defaultSite.id)) {
+                } else if (["pharmgenix-xyz", "voxiai-xyz", "voiscely-xyz", "callock-ai-kr", "aioscore-kr", "aegissecai-xyz"].includes(defaultSite.id)) {
                     sites[existingIndex] = { ...defaultSite };
                     needsSave = true;
                 }

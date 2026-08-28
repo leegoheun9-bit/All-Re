@@ -307,6 +307,26 @@ const DEFAULT_SITES = [
         domainExpires: "2027-08-24",
         sslExpires: "2027-08-24",
         gaId: "G-AEGISSECAI"
+    },
+    {
+        id: "ending-lock",
+        name: "Ending-Lock (엔딩락)",
+        url: "https://www.endinglock.life/",
+        category: "business",
+        status: "active",
+        desc: "존엄한 생애 마무리와 소중한 가족을 위한 한국형 웰다잉 & 디지털 엔딩노트 플랫폼. 사전연명의료의향서, 장례 의향, 사후 메시지 보관(타임캡슐), 유산 상속 및 법률 공증 매칭 솔루션을 제공합니다.",
+        tags: ["Well-Dying", "Ending Note", "React", "Toss Payments", "PortOne", "Digital Legacy"],
+        dateAdded: "2026-08-28T19:11:00Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        askingPrice: "3,500만원",
+        niche: "Digital Well-Dying & Legacy",
+        logoIcon: "🕊️",
+        founderName: "Vitalii Dodonov",
+        momGrowth: 0,
+        domainExpires: "2027-08-28",
+        sslExpires: "2027-08-28",
+        gaId: "G-ENDINGLOCK"
     }
 ];
 
@@ -359,7 +379,7 @@ function loadSites() {
                 if (existingIndex === -1) {
                     sites.push({ ...defaultSite });
                     needsSave = true;
-                } else if (["pharmgenix-xyz", "voxiai-xyz", "voiscely-xyz", "callock-ai-kr", "aioscore-kr", "aegissecai-xyz"].includes(defaultSite.id)) {
+                } else if (["pharmgenix-xyz", "voxiai-xyz", "voiscely-xyz", "callock-ai-kr", "aioscore-kr", "aegissecai-xyz", "ending-lock"].includes(defaultSite.id)) {
                     sites[existingIndex] = { ...defaultSite };
                     needsSave = true;
                 }

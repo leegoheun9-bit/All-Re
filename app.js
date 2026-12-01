@@ -1,3 +1,6 @@
+// 크리에이터(포털 소유자) 브랜드 — 모든 카드의 창업자 표기는 이 이름 하나로 통일합니다.
+const CREATOR_NAME = "줌덕잉";
+
 // Pre-seeded sites list
 const DEFAULT_SITES = [
     {
@@ -9,14 +12,14 @@ const DEFAULT_SITES = [
         desc: "실시간 Web 3D AI 버튜버 & 아바타 메이커. 스마트폰이나 노트북 웹캠만으로 사용자의 표정과 10개 손가락 관절 모션을 추적하여 3D 아바타(.vrm)에 리깅하는 실시간 라이브 방송 솔루션입니다.",
         tags: ["Three.js", "MediaPipe", "WebGL", "Kalidokit", "3D AI"],
         dateAdded: "2026-07-15T10:57:00Z",
-        monthlyRevenue: 1200000,
-        monthlyVisitors: 1540,
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
         gaId: "G-NPZW5DX2NJ",
         askingPrice: "5,000만원",
         niche: "3D AI Avatar",
         logoIcon: "🧙",
-        founderName: "김민수",
-        momGrowth: 12.5
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "echo-shadowing",
@@ -27,12 +30,12 @@ const DEFAULT_SITES = [
         desc: "사용자의 발음을 실시간으로 듣고 원어민 발음과의 유사도를 분석하여 정밀한 피드백을 제공하는 AI 외국어 학습 섀도잉 튜터 서비스입니다.",
         tags: ["Gemini Live API", "Web Speech API", "React", "AI Shadowing", "Vite"],
         dateAdded: "2026-07-16T08:05:00Z",
-        monthlyRevenue: 120, // USD
-        monthlyVisitors: 450,
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
         askingPrice: "$10k",
         niche: "AI EdTech",
         logoIcon: "🗣️",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0
     },
     {
@@ -44,13 +47,13 @@ const DEFAULT_SITES = [
         desc: "미국 독립 계약자, 1인 사업자 및 프리랜서를 위한 AI 세금 및 현금 흐름 최적화 솔루션. Plaid 연동으로 세금 공제 비용을 찾고 Form 1040-ES 납부서를 내보냅니다.",
         tags: ["Plaid API", "AI Tax", "FinTech", "Freelance", "TailwindCSS"],
         dateAdded: "2026-07-16T08:08:00Z",
-        monthlyRevenue: 4000, // USD
-        monthlyVisitors: 1200,
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
         askingPrice: "$60k",
         niche: "Private Venture",
         logoIcon: "🕵️",
-        founderName: "Quirky-public-2681",
-        momGrowth: -2.4
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "magic-kids-ar",
@@ -62,11 +65,11 @@ const DEFAULT_SITES = [
         tags: ["MediaPipe", "WebXR", "Toss Payments", "HTML5 Canvas", "EdTech"],
         dateAdded: "2026-07-16T08:09:00Z",
         monthlyRevenue: 0,
-        monthlyVisitors: 120,
+        monthlyVisitors: 0,
         askingPrice: "$5k",
         niche: "AR Kids Game",
         logoIcon: "🦄",
-        founderName: "박지성",
+        founderName: CREATOR_NAME,
         momGrowth: 0
     },
     {
@@ -78,13 +81,13 @@ const DEFAULT_SITES = [
         desc: "반려동물 사진을 업로드하여 다양한 테마 스타일의 예쁜 고해상도 AI 프로필 이미지로 변환해 주는 반려동물 특화 AI 이미지 생성 서비스입니다.",
         tags: ["Stable Diffusion", "AI Image Gen", "Canvas API", "Pet Art"],
         dateAdded: "2026-07-16T08:10:00Z",
-        monthlyRevenue: 100, // USD
-        monthlyVisitors: 300,
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
         askingPrice: "$5k",
         niche: "Mobile Apps",
         logoIcon: "🐱",
-        founderName: "이지은",
-        momGrowth: 4.2
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "bridge-global-ai",
@@ -95,13 +98,13 @@ const DEFAULT_SITES = [
         desc: "글로벌 무역 언어 장벽 해소를 위한 0.1초 음성 실시간 번역, 인코텀즈 위험 분석 및 AI 회의록 자동 생성 B2B 무역 플랫폼입니다.",
         tags: ["Voice API", "B2B Translation", "Trade AI", "NLP"],
         dateAdded: "2026-07-16T08:10:00Z",
-        monthlyRevenue: 89, // USD
-        monthlyVisitors: 900,
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
         askingPrice: "$10k",
         niche: "SaaS",
         logoIcon: "💙",
-        founderName: "Romàn",
-        momGrowth: 9.4
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "care-vision-ai",
@@ -113,12 +116,12 @@ const DEFAULT_SITES = [
         tags: ["MediaPipe Pose", "Firebase", "Computer Vision", "Smart Care"],
         dateAdded: "2026-07-16T08:10:00Z",
         monthlyRevenue: 0,
-        monthlyVisitors: 50,
+        monthlyVisitors: 0,
         askingPrice: "1,500만원",
         niche: "Elderly Care AI",
         logoIcon: "👵",
-        founderName: "최윤성",
-        momGrowth: -1.0
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "repurpose-ai",
@@ -129,12 +132,12 @@ const DEFAULT_SITES = [
         desc: "신경 과학과 인공지능의 경계에서 탄생한 Connect AI LAB 플랫폼. 인지 부하, 생리적 반응 패턴 등을 분석하여 적응형 신경 인터페이스 서비스를 구축합니다.",
         tags: ["Neural AI", "Cognitive AI", "Brain Interface", "R&D"],
         dateAdded: "2026-07-16T08:10:00Z",
-        monthlyRevenue: 18000, // USD
-        monthlyVisitors: 5600,
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
         askingPrice: "$160k",
         niche: "No-Code AI",
         logoIcon: "🕵️",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0
     },
     {
@@ -146,13 +149,13 @@ const DEFAULT_SITES = [
         desc: "유튜브 크리에이터 및 콘텐츠 창작자들을 위해 저작권 보호, 표절 감지, 자동 DMCA 요청 및 채널 중단에 대비한 수익 보호 장치를 제공하는 서비스입니다.",
         tags: ["React", "Vite", "Copyright AI", "DMCA Auto", "YouTube API"],
         dateAdded: "2026-07-16T08:11:00Z",
-        monthlyRevenue: 3400, // USD
-        monthlyVisitors: 1100,
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
         askingPrice: "$70k",
         niche: "Artificial Intelligence",
         logoIcon: "🛡️",
-        founderName: "Pierre",
-        momGrowth: 1.7
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "car-tuning-ai",
@@ -163,13 +166,13 @@ const DEFAULT_SITES = [
         desc: "차량 사진 한 장만으로 외관 휠, 스포일러, 데칼, 도색 등을 10초 만에 가상 시뮬레이션해 주는 이미지 생성 기반 자동차 가상 튜닝 시뮬레이터입니다.",
         tags: ["Next.js", "Gemini Flash 2.0", "TailwindCSS", "Image Gen", "Vercel"],
         dateAdded: "2026-07-16T08:11:00Z",
-        monthlyRevenue: 13000, // USD
+        monthlyRevenue: 0,
         monthlyVisitors: 0,
         askingPrice: "$40k",
         niche: "Content Creation",
         logoIcon: "🏎️",
-        founderName: "Weddx",
-        momGrowth: 5.0
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "nabula-arc",
@@ -180,13 +183,13 @@ const DEFAULT_SITES = [
         desc: "Gemini 2.0 Flash AI 연동 및 실시간 목소리/음성 제어가 결합된 레트로 감성의 고성능 HTML5 Canvas 우주 비행기 슈팅 게임입니다.",
         tags: ["HTML5 Canvas", "Gemini 2.0 Flash", "Web Speech API", "Voice Control"],
         dateAdded: "2026-07-16T08:11:00Z",
-        monthlyRevenue: 3500, // USD
+        monthlyRevenue: 0,
         monthlyVisitors: 0,
         askingPrice: "$119k",
         niche: "Artificial Intelligence",
         logoIcon: "🚀",
-        founderName: "B",
-        momGrowth: 3.2
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     },
     {
         id: "pharmgenix-xyz",
@@ -202,7 +205,7 @@ const DEFAULT_SITES = [
         askingPrice: "$35k",
         niche: "Bio AI & Healthcare",
         logoIcon: "🧬",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0,
         domainExpires: "2027-06-30",
         sslExpires: "2027-06-30",
@@ -222,7 +225,7 @@ const DEFAULT_SITES = [
         askingPrice: "$25k",
         niche: "AI Voice & Audio Synthesizer",
         logoIcon: "🎙️",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0,
         domainExpires: "2027-07-15",
         sslExpires: "2027-07-15",
@@ -242,7 +245,7 @@ const DEFAULT_SITES = [
         askingPrice: "$28k",
         niche: "AI Conversational Agent",
         logoIcon: "📞",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0,
         domainExpires: "2027-08-01",
         sslExpires: "2027-08-01",
@@ -262,7 +265,7 @@ const DEFAULT_SITES = [
         askingPrice: "2,500만원",
         niche: "AI Call Security & Anti-Phishing",
         logoIcon: "🔒",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0,
         domainExpires: "2027-05-20",
         sslExpires: "2027-05-20",
@@ -282,7 +285,7 @@ const DEFAULT_SITES = [
         askingPrice: "3,000만원",
         niche: "AI Search Engine Optimization (AIO)",
         logoIcon: "📈",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0,
         domainExpires: "2027-09-10",
         sslExpires: "2027-09-10",
@@ -302,7 +305,7 @@ const DEFAULT_SITES = [
         askingPrice: "$35k",
         niche: "AI Web Security & Auto Patch",
         logoIcon: "🛡️",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0,
         domainExpires: "2027-08-24",
         sslExpires: "2027-08-24",
@@ -322,7 +325,7 @@ const DEFAULT_SITES = [
         askingPrice: "3,500만원",
         niche: "Digital Well-Dying & Legacy",
         logoIcon: "🕊️",
-        founderName: "Vitalii Dodonov",
+        founderName: CREATOR_NAME,
         momGrowth: 0,
         domainExpires: "2027-08-28",
         sslExpires: "2027-08-28",
@@ -404,6 +407,22 @@ function loadSites() {
                     needsSave = true;
                 }
             });
+
+            // 1회성 데이터 정리(v2): 예전에 저장된 데모용 타인 이름과 가짜 수익·방문자·성장률을
+            // 실제 상태(창업자=본인 브랜드, 미집계 지표=0)로 교체합니다.
+            const dataVersion = Number(localStorage.getItem("allre_data_version") || 1);
+            if (dataVersion < 2) {
+                const seedIds = DEFAULT_SITES.map(d => d.id);
+                sites.forEach(site => {
+                    if (!seedIds.includes(site.id)) return;
+                    site.founderName = CREATOR_NAME;
+                    site.monthlyRevenue = 0;
+                    site.momGrowth = 0;
+                    if (!site.isGaRealData) site.monthlyVisitors = 0;
+                });
+                localStorage.setItem("allre_data_version", "2");
+                needsSave = true;
+            }
             if (needsSave) {
                 saveSites();
             }
@@ -918,7 +937,8 @@ function formatPrice(priceStr) {
 
 // Pretty revenue formatting
 function formatRevenue(revenue) {
-    if (!revenue) return "$0";
+    // 수익이 아직 집계되지 않은 경우 0원이 아니라 미집계(-)로 표시합니다.
+    if (!revenue) return "-";
     if (revenue < 20000) {
         return "$" + (revenue >= 1000 ? (revenue / 1000).toFixed(1) + "k" : revenue);
     }
@@ -1473,35 +1493,10 @@ function renderHealthGrid() {
 // ----------------------------------------------------
 // Central Inbox (Notifications & Customer Inquiries)
 // ----------------------------------------------------
-const DEFAULT_NOTIFICATIONS = [
-    {
-        id: "notif-1",
-        type: "contact",
-        siteName: "MIRAI STUDIO",
-        sender: "김철수 (chulsoo@example.com)",
-        message: "안녕하세요, VRM 아바타 모션 트래킹 기능관련 기업형 커스텀 도입 문의드립니다.",
-        date: "2026-07-21T09:30:00Z",
-        read: false
-    },
-    {
-        id: "notif-2",
-        type: "system",
-        siteName: "Vanguard Tax Flow",
-        sender: "시스템 보안 알림",
-        message: "SSL 보안 인증서 만료가 14일 남았습니다. 사전 갱신을 진행해 주세요.",
-        date: "2026-07-20T14:15:00Z",
-        read: false
-    },
-    {
-        id: "notif-3",
-        type: "contact",
-        siteName: "Echo Shadowing",
-        sender: "Sarah Jenkins (sarah@edutech.com)",
-        message: "Your AI shadowing tutor tool is amazing! Do you offer API endpoint access?",
-        date: "2026-07-19T18:00:00Z",
-        read: true
-    }
-];
+// 통합 알림 수신함 기본값 — 데모용 가짜 문의/경고는 두지 않고, 실제 접수된 문의만 쌓입니다.
+const DEFAULT_NOTIFICATIONS = [];
+
+const DEMO_NOTIFICATION_IDS = ["notif-1", "notif-2", "notif-3"];
 
 let notifications = [];
 let currentInboxFilter = "all";
@@ -1511,6 +1506,10 @@ function loadNotifications() {
     if (stored) {
         try {
             notifications = JSON.parse(stored);
+            // 예전에 저장된 데모 알림(가짜 문의)은 제거합니다.
+            const beforeCleanup = notifications.length;
+            notifications = notifications.filter(n => !DEMO_NOTIFICATION_IDS.includes(n.id));
+            if (notifications.length !== beforeCleanup) saveNotifications();
         } catch (e) {
             notifications = DEFAULT_NOTIFICATIONS;
         }

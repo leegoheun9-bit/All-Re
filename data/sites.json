@@ -1,0 +1,23 @@
+[
+  { "name": "K-Portrait Studio", "url": "https://www.k-portrait.cloud", "featured": true },
+  { "name": "낙원하우스", "url": "https://nakwon-house.vercel.app", "featured": true },
+  { "name": "AIO Score", "url": "https://aioscore.kr", "featured": true },
+  { "name": "MIRAI STUDIO", "url": "https://miraistudio.co.kr" },
+  { "name": "CarTuning AI", "url": "https://cartuningai.shop" },
+  { "name": "AegisSec AI", "url": "https://aegissecai.xyz" },
+  { "name": "Echo Shadowing", "url": "https://echoshadow.life" },
+  { "name": "Vanguard Tax Flow", "url": "https://v-taxflow.cloud" },
+  { "name": "MagicKids AR", "url": "https://magickidsar.com" },
+  { "name": "PetPic AI", "url": "https://petpicai.art" },
+  { "name": "Bridge Global AI", "url": "https://b-globalai.live" },
+  { "name": "CareVision AI", "url": "https://carevisionai.co.kr" },
+  { "name": "Connect AI LAB", "url": "https://repurposeai.live" },
+  { "name": "CreatorGuard", "url": "https://creatorguard.cloud" },
+  { "name": "Nabula Arc", "url": "https://nabulaarc.xyz" },
+  { "name": "PharmGenix", "url": "https://pharmgenix.xyz" },
+  { "name": "VoxiAI", "url": "https://voxiai.xyz" },
+  { "name": "Voiscely", "url": "https://voiscely.xyz" },
+  { "name": "Callock AI", "url": "https://callock.ai.kr" },
+  { "name": "Ending-Lock", "url": "https://www.endinglock.life" },
+  { "name": "All-Re", "url": "https://all-re.cloud" }
+]

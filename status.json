@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-09T14:29:23.923Z",
+  "total": 21,
+  "down": 0,
+  "sites": [
+    {
+      "name": "K-Portrait Studio",
+      "url": "https://www.k-portrait.cloud",
+      "featured": true,
+      "code": 200,
+      "ok": true,
+      "ms": 1198,
+      "error": null,
+      "finalUrl": "https://www.k-portrait.cloud/"
+    },
+    {
+      "name": "낙원하우스",
+      "url": "https://nakwon-house.vercel.app",
+      "featured": true,
+      "code": 200,
+      "ok": true,
+      "ms": 92,
+      "error": null,
+      "finalUrl": "https://nakwon-house.vercel.app/"
+    },
+    {
+      "name": "AIO Score",
+      "url": "https://aioscore.kr",
+      "featured": true,
+      "code": 200,
+      "ok": true,
+      "ms": 889,
+      "error": null,
+      "finalUrl": "https://www.aioscore.kr/"
+    },
+    {
+      "name": "MIRAI STUDIO",
+      "url": "https://miraistudio.co.kr",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 296,
+      "error": null,
+      "finalUrl": "https://miraistudio.co.kr/"
+    },
+    {
+      "name": "CarTuning AI",
+      "url": "https://cartuningai.shop",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 983,
+      "error": null,
+      "finalUrl": "https://www.cartuningai.shop/"
+    },
+    {
+      "name": "AegisSec AI",
+      "url": "https://aegissecai.xyz",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 1373,
+      "error": null,
+      "finalUrl": "https://www.aegissecai.xyz/"
+    },
+    {
+      "name": "Echo Shadowing",
+      "url": "https://echoshadow.life",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 541,
+      "error": null,
+      "finalUrl": "https://echoshadow.life/"
+    },
+    {
+      "name": "Vanguard Tax Flow",
+      "url": "https://v-taxflow.cloud",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 540,
+      "error": null,
+      "finalUrl": "https://v-taxflow.cloud/"
+    },
+    {
+      "name": "MagicKids AR",
+      "url": "https://magickidsar.com",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 236,
+      "error": null,
+      "finalUrl": "https://magickidsar.com/"
+    },
+    {
+      "name": "PetPic AI",
+      "url": "https://petpicai.art",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 667,
+      "error": null,
+      "finalUrl": "https://petpicai.art/"
+    },
+    {
+      "name": "Bridge Global AI",
+      "url": "https://b-globalai.live",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 659,
+      "error": null,
+      "finalUrl": "https://b-globalai.live/"
+    },
+    {
+      "name": "CareVision AI",
+      "url": "https://carevisionai.co.kr",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 653,
+      "error": null,
+      "finalUrl": "https://carevisionai.co.kr/"
+    },
+    {
+      "name": "Connect AI LAB",
+      "url": "https://repurposeai.live",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 699,
+      "error": null,
+      "finalUrl": "https://repurposeai.live/"
+    },
+    {
+      "name": "CreatorGuard",
+      "url": "https://creatorguard.cloud",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 571,
+      "error": null,
+      "finalUrl": "https://creatorguard.cloud/"
+    },
+    {
+      "name": "Nabula Arc",
+      "url": "https://nabulaarc.xyz",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 305,
+      "error": null,
+      "finalUrl": "https://nabulaarc.xyz/"
+    },
+    {
+      "name": "PharmGenix",
+      "url": "https://pharmgenix.xyz",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 1286,
+      "error": null,
+      "finalUrl": "https://www.pharmgenix.xyz/"
+    },
+    {
+      "name": "VoxiAI",
+      "url": "https://voxiai.xyz",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 2818,
+      "error": null,
+      "finalUrl": "https://voxiai.xyz/"
+    },
+    {
+      "name": "Voiscely",
+      "url": "https://voiscely.xyz",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 660,
+      "error": null,
+      "finalUrl": "https://voiscely.xyz/"
+    },
+    {
+      "name": "Callock AI",
+      "url": "https://callock.ai.kr",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 524,
+      "error": null,
+      "finalUrl": "https://callock.ai.kr/"
+    },
+    {
+      "name": "Ending-Lock",
+      "url": "https://www.endinglock.life",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 662,
+      "error": null,
+      "finalUrl": "https://www.endinglock.life/"
+    },
+    {
+      "name": "All-Re",
+      "url": "https://all-re.cloud",
+      "featured": false,
+      "code": 200,
+      "ok": true,
+      "ms": 665,
+      "error": null,
+      "finalUrl": "https://all-re.cloud/"
+    }
+  ]
+}

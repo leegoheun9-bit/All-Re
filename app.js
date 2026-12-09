@@ -972,7 +972,7 @@ function createPremiumCardHtml(site) {
     
     // Check if askingPrice is specified to show For Sale badge
     const hasSaleBadge = site.askingPrice ? `<span class="premium-sale-badge">For Sale</span>` : "";
-    const featuredBadge = site.featured ? `<span class="premium-featured-badge" title="주요 사이트로 상단 고정됨">📌 고정</span>` : "";
+    const featuredBadge = site.featured ? `<span class="premium-featured-badge${site.askingPrice ? ' below-sale' : ''}" title="주요 사이트로 상단 고정됨">📌 고정</span>` : "";
     // 저장소만 있는 프로젝트처럼 상태를 사실대로 보여 줘야 하는 경우의 배지
     const statusBadge = site.statusNote ? `<span class="premium-status-badge">${escapeHtml(site.statusNote)}</span>` : "";
 

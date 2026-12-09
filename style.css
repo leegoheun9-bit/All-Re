@@ -1340,6 +1340,12 @@ textarea.form-control {
     border: none;
 }
 
+/* For Sale 배지가 있으면 고정 배지를 그 아래로 내려 겹치지 않게 함 */
+.premium-featured-badge.below-sale {
+    top: 2.15rem;
+    right: 0.8rem;
+}
+
 /* 상태 배지 (예: 개발 중(저장소만)) */
 .premium-status-badge {
     display: inline-block;

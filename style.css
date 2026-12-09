@@ -1071,6 +1071,26 @@ textarea.form-control {
     animation: pulseGlow 1s infinite;
 }
 
+/* 헬스 체크: 응답 여부만 표시하므로 상태 코드를 단정하지 않습니다. */
+.status-dot.idle {
+    background: #9ca3af;
+}
+
+.status-dot.responded {
+    background: #60a5fa;
+    box-shadow: 0 0 8px #60a5fa;
+}
+
+.status-dot.timeout {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+}
+
+.status-dot.failed {
+    background: #f43f5e;
+    box-shadow: 0 0 8px #f43f5e;
+}
+
 /* Central Inbox UI */
 .inbox-filter-btn {
     background: rgba(255, 255, 255, 0.05);

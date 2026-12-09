@@ -1197,6 +1197,8 @@ function deleteSite() {
 // Health Monitor (Server Ping & Uptime Check) Logic
 // ----------------------------------------------------
 let siteHealthResults = {};
+// 서버 응답을 기다리는 최대 시간 (밀리초)
+const PING_TIMEOUT_MS = 3500;
 
 function openHealthModal() {
     document.getElementById("health-modal").classList.add("active");
@@ -1368,75 +1370,79 @@ async function syncTrafficData() {
 async function testSingleUrl() {
     const urlInput = document.getElementById("site-url");
     const resultDiv = document.getElementById("url-test-result");
-    const url = urlInput.value.trim();
+    const rawUrl = urlInput.value.trim();
 
-    if (!url) {
+    if (!rawUrl) {
         alert("테스트할 URL을 먼저 입력해 주세요.");
         return;
     }
 
+    const target = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl;
+
     resultDiv.style.display = "block";
     resultDiv.style.color = "#93c5fd";
-    resultDiv.textContent = "⏳ 실시간 서버 커넥션 핑 측정 중...";
+    resultDiv.textContent = "⏳ 서버 응답 확인 중...";
 
     const startTime = performance.now();
     try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const timeoutId = setTimeout(() => controller.abort(), PING_TIMEOUT_MS);
 
-        await fetch(url, { method: "HEAD", signal: controller.signal, mode: "no-cors" });
+        try {
+            await fetch(target, { method: "HEAD", signal: controller.signal, mode: "no-cors", cache: "no-store" });
+        } catch (headErr) {
+            if (headErr.name === "AbortError") throw headErr;
+            // HEAD를 막는 서버도 있어 GET으로 한 번 더 확인합니다.
+            await fetch(target, { method: "GET", signal: controller.signal, mode: "no-cors", cache: "no-store" });
+        }
         clearTimeout(timeoutId);
         const duration = Math.round(performance.now() - startTime);
 
-        resultDiv.style.color = "#34d399";
-        resultDiv.textContent = `✅ 정상 연결 확인 (응답 속도: ${duration}ms)`;
+        resultDiv.style.color = "#6ee7b7";
+        resultDiv.textContent = `응답 있음 (${duration}ms) · 응답은 왔지만 상태 코드(200/404/500)는 브라우저 보안상 확인할 수 없습니다.`;
     } catch (err) {
         const duration = Math.round(performance.now() - startTime);
-        if (url.startsWith("http://") || url.startsWith("https://")) {
-            resultDiv.style.color = "#6ee7b7";
-            resultDiv.textContent = `✅ 연결 완료 (응답 측정: ${duration}ms)`;
+        if (err.name === "AbortError") {
+            resultDiv.style.color = "#fbbf24";
+            resultDiv.textContent = `응답 없음 (${PING_TIMEOUT_MS / 1000}초 초과) — 서버가 응답하지 않았거나 접속이 차단되었습니다.`;
         } else {
             resultDiv.style.color = "#fb7185";
-            resultDiv.textContent = `⚠️ 연결 확인 필요 (경로: ${url})`;
+            resultDiv.textContent = `연결 실패 — 응답을 받지 못했습니다. 주소·DNS·HTTPS 설정을 확인해 주세요. (${duration}ms)`;
         }
     }
 }
 
+// 브라우저에서 교차 출처(no-cors) 요청으로 알 수 있는 것은 "응답이 왔는지"까지입니다.
+// opaque 응답은 상태 코드를 읽을 수 없으므로 200/404/500·정상 여부를 단정하지 않습니다.
 async function pingSite(site) {
     const startTime = performance.now();
-    try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3500);
+    const target = /^https?:\/\//i.test(site.url || "") ? site.url : "https://" + site.url;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), PING_TIMEOUT_MS);
 
-        // Fetch check with no-cors fallback mode if cross-origin
-        let response;
+    try {
         try {
-            response = await fetch(site.url, { method: "HEAD", signal: controller.signal, mode: "no-cors" });
-        } catch (e) {
-            // Retry with GET if HEAD fails
-            response = await fetch(site.url, { method: "GET", signal: controller.signal, mode: "no-cors" });
+            await fetch(target, { method: "HEAD", signal: controller.signal, mode: "no-cors", cache: "no-store" });
+        } catch (headErr) {
+            if (headErr.name === "AbortError") throw headErr;
+            // HEAD를 막는 서버도 있어 GET으로 한 번 더 확인합니다.
+            await fetch(target, { method: "GET", signal: controller.signal, mode: "no-cors", cache: "no-store" });
         }
-        clearTimeout(timeoutId);
         const duration = Math.round(performance.now() - startTime);
-        
-        return { status: "online", time: duration, code: 200, label: "정상" };
+        return { status: "responded", time: duration, label: "응답 있음" };
     } catch (err) {
-        const duration = Math.round(performance.now() - startTime);
         if (err.name === "AbortError") {
-            return { status: "warning", time: duration, code: 408, label: "응답 지연 (타임아웃)" };
+            return { status: "timeout", time: PING_TIMEOUT_MS, label: "응답 없음 (3.5초 초과)" };
         }
-        // Local relative paths in dev environment check
-        if (site.url.startsWith("../") || site.url.endsWith(".html") || site.url.includes("localhost")) {
-            return { status: "online", time: Math.min(duration, 15), code: 200, label: "정상 (로컬 경로)" };
-        }
-        return { status: "offline", time: duration, code: 500, label: "연결 불가" };
+        return { status: "failed", time: Math.round(performance.now() - startTime), label: "연결 실패" };
+    } finally {
+        clearTimeout(timeoutId);
     }
 }
 
 async function runPingAll() {
-    const listContainer = document.getElementById("health-site-list");
     const summaryText = document.getElementById("health-summary-text");
-    summaryText.textContent = "웹사이트 서버 응답 및 핑(Ping) 테스트 수행 중...";
+    summaryText.textContent = "웹사이트 응답 확인 중... (응답 여부만 확인하며 상태 코드는 알 수 없습니다)";
 
     // Set checking status
     sites.forEach(site => {
@@ -1444,17 +1450,21 @@ async function runPingAll() {
     });
     renderHealthGrid();
 
-    let onlineCount = 0;
-    let totalCount = sites.length;
+    let respondedCount = 0;
+    let timeoutCount = 0;
+    let failedCount = 0;
+    const totalCount = sites.length;
 
     for (const site of sites) {
         const result = await pingSite(site);
         siteHealthResults[site.id] = result;
-        if (result.status === "online") onlineCount++;
+        if (result.status === "responded") respondedCount++;
+        else if (result.status === "timeout") timeoutCount++;
+        else failedCount++;
         renderHealthGrid();
     }
 
-    summaryText.textContent = `검사 완료: 총 ${totalCount}개 웹사이트 중 ${onlineCount}개 정상 가동중 (${Math.round((onlineCount / totalCount) * 100 || 0)}%)`;
+    summaryText.textContent = `검사 완료: 총 ${totalCount}곳 중 응답 있음 ${respondedCount}곳 · 응답 없음(시간 초과) ${timeoutCount}곳 · 연결 실패 ${failedCount}곳 — 응답 여부까지만 확인되며 실제 상태 코드는 알 수 없습니다.`;
 }
 
 function renderHealthGrid() {
@@ -1467,9 +1477,13 @@ function renderHealthGrid() {
     }
 
     sites.forEach(site => {
-        const health = siteHealthResults[site.id] || { status: "online", label: "대기 중", time: 0 };
-        let dotClass = health.status;
-        let timeLabel = health.time > 0 ? `${health.time}ms` : "-";
+        const health = siteHealthResults[site.id] || { status: "idle", label: "대기 중", time: 0 };
+        const dotClass = health.status;
+        const timeLabel = health.time > 0 ? `${health.time}ms` : "-";
+        const statusColor = health.status === "responded" ? "#60a5fa"
+            : health.status === "timeout" ? "#f59e0b"
+            : health.status === "failed" ? "#f43f5e"
+            : "#9ca3af";
 
         const item = document.createElement("div");
         item.className = "health-item-card";
@@ -1482,7 +1496,7 @@ function renderHealthGrid() {
                 </div>
             </div>
             <div style="text-align: right;">
-                <div style="font-weight: 700; font-size: 0.85rem; color: ${health.status === 'online' ? '#10b981' : health.status === 'warning' ? '#f59e0b' : '#f43f5e'};">${health.label}</div>
+                <div style="font-weight: 700; font-size: 0.85rem; color: ${statusColor};">${health.label}</div>
                 <div style="font-size: 0.75rem; color: var(--text-secondary);">${timeLabel}</div>
             </div>
         `;
@@ -1526,8 +1540,10 @@ function saveNotifications() {
 }
 
 function updateInboxBadge() {
-    const unreadCount = notifications.filter(n => !n.read).length;
+    // 데모(테스트) 문의는 실제 문의가 아니므로 배지 카운트에서 제외합니다.
+    const unreadCount = notifications.filter(n => !n.read && !n.isDemo).length;
     const badge = document.getElementById("inbox-badge");
+    if (!badge) return;
     if (unreadCount > 0) {
         badge.textContent = unreadCount;
         badge.style.display = "inline-block";
@@ -1567,13 +1583,14 @@ function renderInbox() {
 
         const icon = notif.type === "contact" ? "💬" : "⚠️";
         const dateFormatted = new Date(notif.date).toLocaleString('ko-KR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const demoBadge = notif.isDemo ? `<span class="demo-badge">데모</span>` : "";
 
         item.innerHTML = `
             <div style="font-size: 1.5rem;">${icon}</div>
             <div style="flex: 1;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
                     <div style="font-weight: 700; font-size: 0.9rem; color: #a78bfa;">
-                        [${escapeHtml(notif.siteName)}] <span style="color: white; font-weight: 500;">${escapeHtml(notif.sender)}</span>
+                        ${demoBadge}[${escapeHtml(notif.siteName)}] <span style="color: white; font-weight: 500;">${escapeHtml(notif.sender)}</span>
                     </div>
                     <span style="font-size: 0.75rem; color: var(--text-secondary);">${dateFormatted}</span>
                 </div>
@@ -1597,6 +1614,7 @@ function toggleReadNotif(id) {
 }
 
 function simulateNewInquiry() {
+    // 화면 확인용 데모 문의입니다. 실제 사이트에서 접수된 문의가 아니므로 isDemo로 구분합니다.
     const randomSites = sites.length > 0 ? sites : DEFAULT_SITES;
     const targetSite = randomSites[Math.floor(Math.random() * randomSites.length)];
     const mockSenders = ["이민준 (minjun@startup.kr)", "Sophia Martinez (sophia@ai.io)", "박지훈 (jihoon@tech.co)"];
@@ -1607,18 +1625,20 @@ function simulateNewInquiry() {
     ];
 
     const newNotif = {
-        id: "notif-" + Date.now(),
+        id: "demo-notif-" + Date.now(),
         type: "contact",
         siteName: targetSite.name,
         sender: mockSenders[Math.floor(Math.random() * mockSenders.length)],
         message: mockMessages[Math.floor(Math.random() * mockMessages.length)],
         date: new Date().toISOString(),
-        read: false
+        read: false,
+        isDemo: true
     };
 
     notifications.unshift(newNotif);
     saveNotifications();
     renderInbox();
+    showToast("데모 문의를 추가했습니다. 실제로 접수된 문의가 아닙니다.", "danger");
 }
 
 // Export and Import Data Functions
@@ -1688,9 +1708,7 @@ function importData(event) {
 
 // Event Listeners setup
 function setupEventListeners() {
-    // Traffic Sync
-    document.getElementById("btn-sync-traffic").addEventListener("click", syncTrafficData);
-
+    // Traffic Sync (헤더 버튼은 인라인 onclick을 쓰므로 중복 등록하지 않음)
     // Backup & Restore
     document.getElementById("btn-export").addEventListener("click", exportData);
     document.getElementById("btn-import-trigger").addEventListener("click", () => {
@@ -1698,13 +1716,11 @@ function setupEventListeners() {
     });
     document.getElementById("import-file").addEventListener("change", importData);
 
-    // Health Monitor controls
-    document.getElementById("btn-toggle-health").addEventListener("click", openHealthModal);
+    // Health Monitor controls (헤더 버튼은 인라인 onclick을 쓰므로 중복 등록하지 않음)
     document.getElementById("btn-close-health").addEventListener("click", closeHealthModal);
     document.getElementById("btn-run-ping-all").addEventListener("click", runPingAll);
 
     // Inbox Controls
-    document.getElementById("btn-toggle-inbox").addEventListener("click", openInboxModal);
     document.getElementById("btn-close-inbox").addEventListener("click", closeInboxModal);
     document.getElementById("btn-simulate-inbox").addEventListener("click", simulateNewInquiry);
 

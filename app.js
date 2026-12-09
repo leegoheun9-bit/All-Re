@@ -529,6 +529,8 @@ let currentTag = "";
 let currentSearch = "";
 let currentSort = "name";
 let editingSiteId = null;
+// 관제 배너에서 "응답 없는 사이트만 보기"가 켜졌는지 (카테고리 탭을 누르면 해제)
+let monitorDownOnly = false;
 
 // Initialize App
 document.addEventListener("DOMContentLoaded", () => {
@@ -541,6 +543,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSites();
     renderIdeas();
     setupEventListeners();
+    loadMonitorData();
 });
 
 // URL 중복 판단용 비교 값 (프로토콜·www·끝슬래시·대소문자 차이 무시)
@@ -813,6 +816,7 @@ function renderFilters() {
 // Filter Actions
 function filterByCategory(category, element) {
     currentCategory = category;
+    monitorDownOnly = false;
 
     // Manage active tab state
     document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
@@ -856,8 +860,9 @@ function renderSites() {
             site.name.toLowerCase().includes(currentSearch) ||
             site.desc.toLowerCase().includes(currentSearch) ||
             (site.tags && site.tags.some(t => t.toLowerCase().includes(currentSearch)));
+        const matchesMonitor = !monitorDownOnly || isMonitoredDown(site.url);
 
-        return matchesCategory && matchesTag && matchesSearch;
+        return matchesCategory && matchesTag && matchesSearch && matchesMonitor;
     });
 
     // 2. Sort — 고정(featured) 사이트를 먼저 두고, 그 안에서 선택한 기준으로 정렬합니다.
@@ -989,6 +994,7 @@ function createPremiumCardHtml(site) {
                     ${statusBadge}
                 </div>
             </div>
+            ${monitorBadgesHtml(site)}
             <div class="premium-stats-row">
                 <div class="premium-stat-col">
                     <span class="stat-label">Revenue</span>
@@ -1421,14 +1427,215 @@ function deleteSite() {
 }
 
 // ----------------------------------------------------
-// Health Monitor (Server Ping & Uptime Check) Logic
+// 관제 상태 — GitHub Actions가 30분마다 갱신하는 status.json·certs.json을 읽습니다.
+// 브라우저에서 각 사이트를 직접 핑(no-cors)하면 응답 여부만 알 수 있어,
+// 저장소에 커밋된 실제 상태 코드·응답 시간·SSL/도메인 만료일을 그대로 표시합니다.
 // ----------------------------------------------------
-let siteHealthResults = {};
-// 서버 응답을 기다리는 최대 시간 (밀리초)
+let monitorStatus = null;       // status.json 내용
+let monitorCerts = null;        // certs.json 내용
+let monitorStatusError = null;  // status.json을 못 읽은 이유
+// 등록 폼의 URL 실시간 테스트에 쓰는 대기 시간 (밀리초)
 const PING_TIMEOUT_MS = 3500;
+
+function hostOfUrl(url) {
+    const cleaned = String(url || "").trim().replace(/^https?:\/\//i, "").split("/")[0].split(":")[0];
+    return cleaned.toLowerCase().replace(/^www\./, "");
+}
+
+// ISO 시각을 KST "MM-DD HH:mm" 로 표기합니다.
+function formatKstMinute(iso) {
+    if (!iso) return "";
+    const t = new Date(iso).getTime();
+    if (isNaN(t)) return "";
+    const d = new Date(t + 9 * 3600 * 1000);
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+
+function findMonitorEntry(url) {
+    if (!monitorStatus || !Array.isArray(monitorStatus.sites)) return null;
+    const key = normalizeUrl(url);
+    return monitorStatus.sites.find((entry) => normalizeUrl(entry.url) === key) || null;
+}
+
+function isMonitoredDown(url) {
+    const entry = findMonitorEntry(url);
+    return !!entry && !entry.ok;
+}
+
+// status.json 한 줄 → 화면 표기. 실제 코드가 없으면 정상이라고 단정하지 않습니다.
+function describeMonitorEntry(entry) {
+    if (!entry) return { state: "muted", label: "점검 대상 아님", code: null, ms: null };
+    if (typeof entry.code === "number") {
+        if (entry.code >= 200 && entry.code < 400) return { state: "ok", label: "정상", code: entry.code, ms: entry.ms };
+        if (entry.code >= 400 && entry.code < 500) return { state: "warn", label: "오류 4xx", code: entry.code, ms: entry.ms };
+        return { state: "danger", label: "오류 5xx", code: entry.code, ms: entry.ms };
+    }
+    if (entry.error === "timeout") return { state: "warn", label: "응답 없음", code: null, ms: entry.ms };
+    return { state: "danger", label: "연결 실패", code: null, ms: entry.ms };
+}
+
+function certRecordFor(url) {
+    if (!monitorCerts || !Array.isArray(monitorCerts.hosts)) return null;
+    const host = hostOfUrl(url);
+    return monitorCerts.hosts.find((h) => h.host === host) || null;
+}
+
+function dayBadgeClass(days) {
+    if (days <= 7) return "danger";
+    if (days <= 30) return "warn";
+    return "ok";
+}
+
+function dayBadgeText(days) {
+    return days < 0 ? `만료 ${Math.abs(days)}일` : `D-${days}`;
+}
+
+// SSL·도메인 만료일 배지. 값이 없는 항목은 아예 표시하지 않습니다(거짓값 금지).
+function certBadgesHtml(url) {
+    const rec = certRecordFor(url);
+    if (!rec) return "";
+    const parts = [];
+    if (typeof rec.sslDaysLeft === "number") {
+        parts.push(`<span class="monitor-badge ${dayBadgeClass(rec.sslDaysLeft)}" title="SSL 인증서 만료 ${escapeHtml(rec.sslExpiresAt || "")}">🔒 SSL ${dayBadgeText(rec.sslDaysLeft)}</span>`);
+    }
+    if (typeof rec.domainDaysLeft === "number") {
+        parts.push(`<span class="monitor-badge ${dayBadgeClass(rec.domainDaysLeft)}" title="도메인 만료 ${escapeHtml(rec.domainExpiresAt || "")}">🌐 도메인 ${dayBadgeText(rec.domainDaysLeft)}</span>`);
+    }
+    return parts.join("");
+}
+
+// 카드에 붙는 관제 배지 줄 (실제 상태 코드 + 만료 D-day)
+function monitorBadgesHtml(site) {
+    const entry = findMonitorEntry(site.url);
+    const info = describeMonitorEntry(entry);
+    const chips = [];
+
+    if (entry) {
+        const right = info.code !== null
+            ? `${info.code}${typeof info.ms === "number" ? ` · ${info.ms}ms` : ""}`
+            : info.label;
+        chips.push(`<span class="monitor-badge ${info.state}" title="마지막 점검 ${escapeHtml(formatKstMinute(monitorStatus.generatedAt))} KST">${info.state === "ok" ? "●" : "▲"} ${escapeHtml(right)}</span>`);
+    }
+
+    const certs = certBadgesHtml(site.url);
+    if (!chips.length && !certs) return "";
+    return `<div class="monitor-badges">${chips.join("")}${certs}</div>`;
+}
+
+async function loadMonitorData(options = {}) {
+    const fresh = !!options.fresh;
+    const bust = fresh ? `?t=${Date.now()}` : "";
+    monitorStatusError = null;
+
+    const fetchJson = (name) => fetch(`${name}${bust}`, fresh ? { cache: "no-store" } : {})
+        .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        });
+
+    const [statusRes, certsRes] = await Promise.allSettled([fetchJson("status.json"), fetchJson("certs.json")]);
+
+    if (statusRes.status === "fulfilled" && statusRes.value && Array.isArray(statusRes.value.sites) && statusRes.value.sites.length > 0) {
+        monitorStatus = statusRes.value;
+    } else {
+        monitorStatus = null;
+        monitorStatusError = statusRes.status === "rejected"
+            ? (statusRes.reason && statusRes.reason.message ? statusRes.reason.message : "불러오기 실패")
+            : "값 없음";
+    }
+
+    monitorCerts = (certsRes.status === "fulfilled" && certsRes.value && Array.isArray(certsRes.value.hosts))
+        ? certsRes.value
+        : null;
+
+    renderMonitor();
+}
+
+function renderMonitor() {
+    renderMonitorStatusLine();
+    renderMonitorBanner();
+    renderHealthSummary();
+    renderHealthGrid();
+    renderSites();
+}
+
+function renderMonitorStatusLine() {
+    const text = document.getElementById("monitor-status-text");
+    const dot = document.getElementById("monitor-status-dot");
+    if (!text) return;
+
+    if (monitorStatus) {
+        const total = monitorStatus.sites.length;
+        const okCount = monitorStatus.sites.filter((entry) => entry.ok).length;
+        const downCount = total - okCount;
+        if (dot) dot.className = `monitor-status-dot ${downCount > 0 ? "warn" : "ok"}`;
+        text.textContent = `30분마다 자동 점검 · 마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST · 정상 ${okCount} / ${total}`
+            + (downCount > 0 ? ` · 응답 이상 ${downCount}` : "");
+    } else {
+        if (dot) dot.className = "monitor-status-dot error";
+        text.textContent = monitorStatusError === "값 없음"
+            ? "아직 점검 값이 없습니다 — 30분마다 자동 점검이 쌓입니다."
+            : `관제 값을 불러오지 못했습니다 (${monitorStatusError || "불러오는 중"}) — 30분마다 자동 점검이 도는데 값이 아직 없을 수 있습니다.`;
+    }
+
+    const footer = document.getElementById("health-status-line");
+    if (footer) {
+        footer.textContent = monitorStatus
+            ? `30분마다 자동 점검 · 마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST · 값은 최대 30분 늦을 수 있습니다`
+            : "30분마다 자동 점검 · 아직 표시할 점검 값이 없습니다";
+    }
+}
+
+function downMonitorEntries() {
+    if (!monitorStatus) return [];
+    return monitorStatus.sites.filter((entry) => !entry.ok);
+}
+
+function renderMonitorBanner() {
+    const banner = document.getElementById("monitor-banner");
+    if (!banner) return;
+    const down = downMonitorEntries();
+    if (down.length === 0) {
+        banner.hidden = true;
+        return;
+    }
+    banner.hidden = false;
+    const text = document.getElementById("monitor-banner-text");
+    if (text) text.textContent = `지금 ${down.length}개 사이트가 응답하지 않습니다 — ${down.slice(0, 3).map((entry) => entry.name || hostOfUrl(entry.url)).join(", ")}${down.length > 3 ? " 외" : ""}`;
+    const btn = document.getElementById("monitor-banner-btn");
+    if (btn) btn.textContent = `목록에서 보기 (${down.length})`;
+}
+
+// 장애 배너 → 응답 없는 사이트만 목록에 표시하고 그 위치로 이동
+function showDownSites() {
+    const down = downMonitorEntries();
+    if (down.length === 0) return;
+    monitorDownOnly = true;
+    renderSites();
+    const grid = document.getElementById("cards-grid");
+    if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast(`응답 없는 ${down.length}개 사이트만 표시합니다. 카테고리 “전체”를 누르면 원래 목록으로 돌아갑니다.`, "success");
+}
+
+function renderHealthSummary() {
+    const el = document.getElementById("health-summary-text");
+    if (!el) return;
+    if (!monitorStatus) {
+        el.textContent = monitorStatusError === "값 없음"
+            ? "아직 점검 값이 없습니다. 30분마다 자동 점검한 실제 HTTP 상태 코드가 여기에 표시됩니다."
+            : "점검 값을 불러오지 못했습니다. 아래 버튼으로 다시 시도해 주세요.";
+        return;
+    }
+    const total = monitorStatus.sites.length;
+    const okCount = monitorStatus.sites.filter((entry) => entry.ok).length;
+    el.textContent = `마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST · 총 ${total}곳 중 정상 ${okCount}곳`
+        + (total - okCount > 0 ? ` · 응답 이상 ${total - okCount}곳` : "");
+}
 
 function openHealthModal() {
     document.getElementById("health-modal").classList.add("active");
+    renderHealthSummary();
     renderHealthGrid();
 }
 
@@ -1436,281 +1643,70 @@ function closeHealthModal() {
     document.getElementById("health-modal").classList.remove("active");
 }
 
-// ----------------------------------------------------
-// Google Analytics 4 (GA4) Data API Real-time Integration
-// ----------------------------------------------------
-let ga4Config = {
-    token: "",
-    defaultProperty: "529963349"
-};
-
-function loadGa4Config() {
-    const saved = localStorage.getItem("allre_ga4_config");
-    if (saved) {
-        try {
-            ga4Config = JSON.parse(saved);
-            if (!ga4Config.defaultProperty) {
-                ga4Config.defaultProperty = "529963349";
-            }
-        } catch (e) {
-            console.error("Failed to parse GA4 config", e);
-        }
-    } else {
-        ga4Config = { token: "", defaultProperty: "529963349" };
-        saveGa4Config("", "529963349");
+// 헬스 체크 모달의 "상태 새로 불러오기" — 브라우저 핑 대신 status.json을 캐시 없이 다시 읽습니다.
+async function refreshMonitorStatus() {
+    const btn = document.getElementById("btn-run-ping-all");
+    const original = btn ? btn.textContent : "";
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ 최신 값 불러오는 중…";
     }
-}
-
-function saveGa4Config(token, defaultProperty) {
-    ga4Config = { token, defaultProperty };
-    localStorage.setItem("allre_ga4_config", JSON.stringify(ga4Config));
-}
-
-function openGa4Modal() {
-    loadGa4Config();
-    document.getElementById("ga4-api-token").value = ga4Config.token || "";
-    document.getElementById("ga4-default-property").value = ga4Config.defaultProperty || "";
-    document.getElementById("ga4-modal").classList.add("active");
-}
-
-function closeGa4Modal() {
-    document.getElementById("ga4-modal").classList.remove("active");
-}
-
-function handleGoogleSignIn() {
-    if (typeof google === "undefined" || !google.accounts || !google.accounts.oauth2) {
-        alert("구글 라이브러리를 불러오는 중입니다. 1초 후 다시 시도해 주세요.");
-        return;
-    }
-
-    try {
-        const tokenClient = google.accounts.oauth2.initTokenClient({
-            client_id: "1071253912952-sampleclientid.apps.googleusercontent.com",
-            scope: "https://www.googleapis.com/auth/analytics.readonly",
-            callback: (response) => {
-                if (response && response.access_token) {
-                    const token = response.access_token;
-                    const defaultProp = document.getElementById("ga4-default-property").value.trim() || "529963349";
-                    document.getElementById("ga4-api-token").value = token;
-                    saveGa4Config(token, defaultProp);
-                    alert("🎉 구글 계정이 성공적으로 연동되었습니다! 실시간 데이터 동기화를 시작합니다.");
-                    closeGa4Modal();
-                    syncTrafficData();
-                } else {
-                    promptGa4ManualFallback();
-                }
-            }
-        });
-        tokenClient.requestAccessToken({ prompt: "consent" });
-    } catch (e) {
-        promptGa4ManualFallback();
-    }
-}
-
-function promptGa4ManualFallback() {
-    const manualToken = prompt("🔑 구글 인증 또는 Access Token (ya29...)을 입력해 주시면 바로 연동을 완료합니다:");
-    if (manualToken && manualToken.trim()) {
-        const cleanToken = manualToken.trim();
-        document.getElementById("ga4-api-token").value = cleanToken;
-        saveGa4Config(cleanToken, "529963349");
-        alert("🎉 연동이 성공적으로 완료되었습니다! 실시간 트래픽을 동기화합니다.");
-        closeGa4Modal();
-        syncTrafficData();
-    }
-}
-
-async function fetchGa4RealData(propertyId, token) {
-    if (!propertyId || !token) return null;
-    const cleanProp = propertyId.replace("properties/", "");
-    const endpoint = `https://analyticsdata.googleapis.com/v1beta/properties/${cleanProp}:runReport`;
-
-    try {
-        const response = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${token}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                dateRanges: [{ startDate: "30daysAgo", endDate: "today" }],
-                metrics: [{ name: "activeUsers" }]
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-        if (data.rows && data.rows.length > 0 && data.rows[0].metricValues) {
-            const activeUsers = parseInt(data.rows[0].metricValues[0].value, 10);
-            return isNaN(activeUsers) ? null : activeUsers;
-        }
-        return 0;
-    } catch (err) {
-        console.warn(`GA4 API Fetch Error for property ${cleanProp}:`, err);
-        return null;
-    }
-}
-
-async function syncTrafficData() {
-    const btn = document.getElementById("btn-sync-traffic");
-    const originalText = btn.textContent;
-    btn.textContent = "⏳ 구글 GA4 서버 트래픽 수신 중...";
-    btn.disabled = true;
-
-    loadGa4Config();
-    let totalUpdated = 0;
-    let gaConnectedCount = 0;
-
-    for (const site of sites) {
-        const targetProperty = site.gaId || ga4Config.defaultProperty;
-
-        // Try fetching real GA4 Data API if token & property available
-        if (ga4Config.token && targetProperty) {
-            const realVisitors = await fetchGa4RealData(targetProperty, ga4Config.token);
-            if (realVisitors !== null) {
-                site.monthlyVisitors = realVisitors;
-                site.isGaRealData = true;
-                gaConnectedCount++;
-                totalUpdated++;
-                continue;
-            }
-        }
-
-        // If GA4 real data is not connected or token invalid, set to 0 (No fake numbers)
-        site.monthlyVisitors = 0;
-        site.isGaRealData = false;
-    }
-
-    saveSites();
-    renderStats();
-    renderSites();
-
-    btn.textContent = gaConnectedCount > 0 ? `✅ 구글 GA4 ${gaConnectedCount}개 연동 동기화!` : "✅ 트래픽 측정 동기화 완료!";
-    setTimeout(() => {
-        btn.textContent = originalText;
+    await loadMonitorData({ fresh: true });
+    if (btn) {
         btn.disabled = false;
-    }, 2500);
-}
-
-async function testSingleUrl() {
-    const urlInput = document.getElementById("site-url");
-    const resultDiv = document.getElementById("url-test-result");
-    const rawUrl = urlInput.value.trim();
-
-    if (!rawUrl) {
-        alert("테스트할 URL을 먼저 입력해 주세요.");
-        return;
+        btn.textContent = original;
     }
-
-    const target = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl;
-
-    resultDiv.style.display = "block";
-    resultDiv.style.color = "#93c5fd";
-    resultDiv.textContent = "⏳ 서버 응답 확인 중...";
-
-    const startTime = performance.now();
-    try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), PING_TIMEOUT_MS);
-
-        try {
-            await fetch(target, { method: "HEAD", signal: controller.signal, mode: "no-cors", cache: "no-store" });
-        } catch (headErr) {
-            if (headErr.name === "AbortError") throw headErr;
-            // HEAD를 막는 서버도 있어 GET으로 한 번 더 확인합니다.
-            await fetch(target, { method: "GET", signal: controller.signal, mode: "no-cors", cache: "no-store" });
-        }
-        clearTimeout(timeoutId);
-        const duration = Math.round(performance.now() - startTime);
-
-        resultDiv.style.color = "#6ee7b7";
-        resultDiv.textContent = `응답 있음 (${duration}ms) · 응답은 왔지만 상태 코드(200/404/500)는 브라우저 보안상 확인할 수 없습니다.`;
-    } catch (err) {
-        const duration = Math.round(performance.now() - startTime);
-        if (err.name === "AbortError") {
-            resultDiv.style.color = "#fbbf24";
-            resultDiv.textContent = `응답 없음 (${PING_TIMEOUT_MS / 1000}초 초과) — 서버가 응답하지 않았거나 접속이 차단되었습니다.`;
-        } else {
-            resultDiv.style.color = "#fb7185";
-            resultDiv.textContent = `연결 실패 — 응답을 받지 못했습니다. 주소·DNS·HTTPS 설정을 확인해 주세요. (${duration}ms)`;
-        }
+    if (monitorStatus) {
+        showToast(`점검 값을 새로 불러왔습니다 — 마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST`, "success");
+    } else {
+        showToast("점검 값을 불러오지 못했습니다 — status.json이 아직 없거나 접근이 막혔습니다.", "error");
     }
-}
-
-// 브라우저에서 교차 출처(no-cors) 요청으로 알 수 있는 것은 "응답이 왔는지"까지입니다.
-// opaque 응답은 상태 코드를 읽을 수 없으므로 200/404/500·정상 여부를 단정하지 않습니다.
-async function pingSite(site) {
-    const startTime = performance.now();
-    const target = /^https?:\/\//i.test(site.url || "") ? site.url : "https://" + site.url;
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), PING_TIMEOUT_MS);
-
-    try {
-        try {
-            await fetch(target, { method: "HEAD", signal: controller.signal, mode: "no-cors", cache: "no-store" });
-        } catch (headErr) {
-            if (headErr.name === "AbortError") throw headErr;
-            // HEAD를 막는 서버도 있어 GET으로 한 번 더 확인합니다.
-            await fetch(target, { method: "GET", signal: controller.signal, mode: "no-cors", cache: "no-store" });
-        }
-        const duration = Math.round(performance.now() - startTime);
-        return { status: "responded", time: duration, label: "응답 있음" };
-    } catch (err) {
-        if (err.name === "AbortError") {
-            return { status: "timeout", time: PING_TIMEOUT_MS, label: "응답 없음 (3.5초 초과)" };
-        }
-        return { status: "failed", time: Math.round(performance.now() - startTime), label: "연결 실패" };
-    } finally {
-        clearTimeout(timeoutId);
-    }
-}
-
-async function runPingAll() {
-    const summaryText = document.getElementById("health-summary-text");
-    summaryText.textContent = "웹사이트 응답 확인 중... (응답 여부만 확인하며 상태 코드는 알 수 없습니다)";
-
-    // Set checking status
-    sites.forEach(site => {
-        siteHealthResults[site.id] = { status: "checking", label: "검사 중...", time: 0 };
-    });
-    renderHealthGrid();
-
-    let respondedCount = 0;
-    let timeoutCount = 0;
-    let failedCount = 0;
-    const totalCount = sites.length;
-
-    for (const site of sites) {
-        const result = await pingSite(site);
-        siteHealthResults[site.id] = result;
-        if (result.status === "responded") respondedCount++;
-        else if (result.status === "timeout") timeoutCount++;
-        else failedCount++;
-        renderHealthGrid();
-    }
-
-    summaryText.textContent = `검사 완료: 총 ${totalCount}곳 중 응답 있음 ${respondedCount}곳 · 응답 없음(시간 초과) ${timeoutCount}곳 · 연결 실패 ${failedCount}곳 — 응답 여부까지만 확인되며 실제 상태 코드는 알 수 없습니다.`;
 }
 
 function renderHealthGrid() {
     const container = document.getElementById("health-site-list");
+    if (!container) return;
     container.innerHTML = "";
 
-    if (sites.length === 0) {
+    const entries = (monitorStatus && Array.isArray(monitorStatus.sites)) ? monitorStatus.sites : [];
+    const byUrl = new Map(entries.map((entry) => [normalizeUrl(entry.url), entry]));
+
+    const rows = sites.map((site) => ({
+        name: site.name,
+        url: site.url,
+        entry: byUrl.get(normalizeUrl(site.url)) || null
+    }));
+    // 저장소 점검 목록에는 있지만 이 브라우저 목록에 없는 사이트도 빠뜨리지 않습니다.
+    const localUrls = new Set(sites.map((site) => normalizeUrl(site.url)));
+    entries.forEach((entry) => {
+        if (!localUrls.has(normalizeUrl(entry.url))) rows.push({ name: entry.name, url: entry.url, entry });
+    });
+
+    if (rows.length === 0) {
         container.innerHTML = `<div style="text-align: center; color: var(--text-secondary); padding: 2rem;">등록된 웹사이트가 없습니다.</div>`;
         return;
     }
 
-    sites.forEach(site => {
-        const health = siteHealthResults[site.id] || { status: "idle", label: "대기 중", time: 0 };
-        const dotClass = health.status;
-        const timeLabel = health.time > 0 ? `${health.time}ms` : "-";
-        const statusColor = health.status === "responded" ? "#60a5fa"
-            : health.status === "timeout" ? "#f59e0b"
-            : health.status === "failed" ? "#f43f5e"
+    if (!monitorStatus) {
+        const note = document.createElement("div");
+        note.style.cssText = "grid-column: 1 / -1; text-align: center; color: var(--text-secondary); padding: 1rem 0.5rem; font-size: 0.85rem; line-height: 1.6;";
+        note.innerHTML = `점검 값을 아직 불러오지 못했습니다.<br>30분마다 자동 점검이 돌고 있으며, 값이 쌓이면 여기에 실제 상태 코드가 표시됩니다.`;
+        container.appendChild(note);
+    }
+
+    rows.forEach((row) => {
+        const info = describeMonitorEntry(row.entry);
+        const dotClass = info.state === "ok" ? "online"
+            : info.state === "warn" ? "warning"
+            : info.state === "danger" ? "offline"
+            : "idle";
+        const statusColor = info.state === "ok" ? "#10b981"
+            : info.state === "warn" ? "#f59e0b"
+            : info.state === "danger" ? "#f43f5e"
             : "#9ca3af";
+        const detail = info.code !== null
+            ? `HTTP ${info.code}${typeof info.ms === "number" ? ` · ${info.ms}ms` : ""}`
+            : (row.entry ? (typeof info.ms === "number" ? `${info.ms}ms` : "응답 없음") : "저장소 점검 목록에 없음");
 
         const item = document.createElement("div");
         item.className = "health-item-card";
@@ -1718,13 +1714,13 @@ function renderHealthGrid() {
             <div style="display: flex; align-items: center; gap: 0.8rem;">
                 <span class="status-dot ${dotClass}"></span>
                 <div>
-                    <div style="font-weight: 600; font-size: 0.95rem;">${escapeHtml(site.name)}</div>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary);">${escapeHtml(site.url)}</div>
+                    <div style="font-weight: 600; font-size: 0.95rem;">${escapeHtml(row.name)}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">${escapeHtml(row.url)}</div>
                 </div>
             </div>
             <div style="text-align: right;">
-                <div style="font-weight: 700; font-size: 0.85rem; color: ${statusColor};">${health.label}</div>
-                <div style="font-size: 0.75rem; color: var(--text-secondary);">${timeLabel}</div>
+                <div style="font-weight: 700; font-size: 0.85rem; color: ${statusColor};">${escapeHtml(info.label)}</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">${escapeHtml(detail)}</div>
             </div>
         `;
         container.appendChild(item);
@@ -1945,7 +1941,9 @@ function setupEventListeners() {
 
     // Health Monitor controls (헤더 버튼은 인라인 onclick을 쓰므로 중복 등록하지 않음)
     document.getElementById("btn-close-health").addEventListener("click", closeHealthModal);
-    document.getElementById("btn-run-ping-all").addEventListener("click", runPingAll);
+    document.getElementById("btn-run-ping-all").addEventListener("click", refreshMonitorStatus);
+    const bannerBtn = document.getElementById("monitor-banner-btn");
+    if (bannerBtn) bannerBtn.addEventListener("click", showDownSites);
 
     // Inbox Controls
     document.getElementById("btn-close-inbox").addEventListener("click", closeInboxModal);

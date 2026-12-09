@@ -10,7 +10,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏆</text></svg>">
 
     <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=20261209_4">
+    <link rel="stylesheet" href="style.css?v=20261209_5">
     <!-- Google Identity Services -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -21,7 +21,7 @@
         <header>
             <div class="logo-section">
                 <h1>All-Re <span class="logo-glow">올리</span></h1>
-                <p>1인 기업가의 100개 웹서비스 빌드 챌린지 통합 허브</p>
+                <p>내 웹서비스 통합 관제 — 상태·장애·만료 한눈에</p>
             </div>
             <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
                 <button id="btn-ga4-config" class="btn-secondary" onclick="openGa4Modal()" style="padding: 0.6rem 1.2rem; font-size: 0.85rem; border-color: rgba(217, 119, 6, 0.6); color: #d97706; font-weight: 700; cursor: pointer;" aria-label="GA4 Data API 연동 설정">
@@ -55,63 +55,16 @@
             </div>
         </header>
 
-        <!-- Challenge Progress Tracker -->
-        <section class="challenge-board">
-            <div class="challenge-header">
-                <div class="challenge-title">
-                    <span>🏆</span> 100개 웹사이트 빌딩 목표 달성도
-                </div>
-                <div class="challenge-count">
-                    <span id="total-count-val">0</span> / 100
-                </div>
-            </div>
-            
-            <div class="progress-container">
-                <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
-            </div>
-
-            <!-- Financial Summary Banner -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; background: rgba(139, 92, 246, 0.05); padding: 1.2rem; border-radius: 14px; border: 1px solid rgba(139, 92, 246, 0.1);">
-                <div style="display: flex; align-items: center; gap: 0.8rem;">
-                    <div style="font-size: 2.2rem;">💰</div>
-                    <div>
-                        <div class="stat-label" style="font-size: 0.85rem; font-weight: 600; color: #a78bfa;">총 월 예상 수익</div>
-                        <div id="stat-total-revenue" style="font-size: 1.8rem; font-weight: 800; color: #f43f5e; text-shadow: 0 0 10px rgba(244, 63, 94, 0.3);">0원</div>
-                    </div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.8rem;">
-                    <div style="font-size: 2.2rem;">📈</div>
-                    <div>
-                        <div class="stat-label" style="font-size: 0.85rem; font-weight: 600; color: #6ee7b7;">총 월 활성 방문자</div>
-                        <div id="stat-total-visitors" style="font-size: 1.8rem; font-weight: 800; color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);">0명</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Stats breakdown cards -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span class="stat-label">운영 중인 웹</span>
-                    <span id="stat-active" class="stat-value" style="color: #10b981;">0</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">개발 중인 웹</span>
-                    <span id="stat-dev" class="stat-value" style="color: #f59e0b;">0</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">AI / 3D 서비스</span>
-                    <span id="stat-ai" class="stat-value" style="color: #a78bfa;">0</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">게임 카테고리</span>
-                    <span id="stat-game" class="stat-value" style="color: #f43f5e;">0</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">비즈니스 도구</span>
-                    <span id="stat-biz" class="stat-value" style="color: #6ee7b7;">0</span>
-                </div>
-            </div>
-        </section>
+        <!-- 관제 상태 (status.json · 30분마다 GitHub Actions가 갱신) -->
+        <div id="monitor-banner" class="monitor-banner" role="alert" hidden>
+            <span class="monitor-banner-icon" aria-hidden="true">⚠️</span>
+            <span id="monitor-banner-text">응답하지 않는 사이트가 있습니다</span>
+            <button type="button" id="monitor-banner-btn" class="monitor-banner-btn">목록에서 보기</button>
+        </div>
+        <div class="monitor-status-line">
+            <span id="monitor-status-dot" class="monitor-status-dot" aria-hidden="true"></span>
+            <span id="monitor-status-text">관제 상태를 불러오는 중…</span>
+        </div>
 
         <!-- Highlighted Premium Showcase Sections (Matching requested UI) -->
         <section class="highlights-section">
@@ -202,6 +155,68 @@
         <main id="cards-grid" class="cards-grid">
             <!-- Cards dynamically populated by JS -->
         </main>
+
+        <!-- Challenge Progress Tracker (하단으로 이동 · 관제와 무관한 진행 현황) -->
+        <section class="challenge-board">
+            <div class="challenge-header">
+                <div class="challenge-title">
+                    <span>🏆</span> 100개 웹사이트 빌딩 목표 달성도
+                </div>
+                <div class="challenge-count">
+                    <span id="total-count-val">0</span> / 100
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+            </div>
+
+            <!-- 수익·방문자 직접 입력 지표 (관제와 무관 · 기본 접힘) -->
+            <details class="kpi-details">
+                <summary class="kpi-summary">💰 수익·방문자 지표 <span class="kpi-summary-note">(직접 입력값 · 접힘)</span></summary>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; background: rgba(139, 92, 246, 0.05); padding: 1.2rem; border-radius: 14px; border: 1px solid rgba(139, 92, 246, 0.1);">
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div style="font-size: 2.2rem;">💰</div>
+                        <div>
+                            <div class="stat-label" style="font-size: 0.85rem; font-weight: 600; color: #a78bfa;">총 월 예상 수익</div>
+                            <div id="stat-total-revenue" style="font-size: 1.8rem; font-weight: 800; color: #f43f5e; text-shadow: 0 0 10px rgba(244, 63, 94, 0.3);">0원</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div style="font-size: 2.2rem;">📈</div>
+                        <div>
+                            <div class="stat-label" style="font-size: 0.85rem; font-weight: 600; color: #6ee7b7;">총 월 활성 방문자</div>
+                            <div id="stat-total-visitors" style="font-size: 1.8rem; font-weight: 800; color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);">0명</div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Stats breakdown cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">운영 중인 웹</span>
+                    <span id="stat-active" class="stat-value" style="color: #10b981;">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">개발 중인 웹</span>
+                    <span id="stat-dev" class="stat-value" style="color: #f59e0b;">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">AI / 3D 서비스</span>
+                    <span id="stat-ai" class="stat-value" style="color: #a78bfa;">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">게임 카테고리</span>
+                    <span id="stat-game" class="stat-value" style="color: #f43f5e;">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">비즈니스 도구</span>
+                    <span id="stat-biz" class="stat-value" style="color: #6ee7b7;">0</span>
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <!-- Add/Edit Modal Overlay -->
@@ -334,18 +349,19 @@
             <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; background: rgba(16, 185, 129, 0.05); padding: 1rem; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.2);">
                 <div>
                     <span style="font-weight: 600; color: #6ee7b7; display: block;">전체 웹사이트 응답 상태</span>
-                    <span id="health-summary-text" style="font-size: 0.85rem; color: var(--text-secondary);">버튼을 눌러 모든 등록 사이트의 핑(Ping) 및 서버 응답을 검사하세요.</span>
+                    <span id="health-summary-text" style="font-size: 0.85rem; color: var(--text-secondary);">30분마다 자동으로 점검한 실제 HTTP 상태 코드입니다.</span>
                 </div>
                 <button id="btn-run-ping-all" class="btn-primary" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); font-size: 0.85rem;">
-                    🔄 전체 실시간 핑 테스트
+                    🔄 상태 새로 불러오기
                 </button>
             </div>
             <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; margin: 0 0 1rem 0; padding: 0.6rem 0.8rem; border-radius: 10px; background: rgba(96, 165, 250, 0.08); border: 1px solid rgba(96, 165, 250, 0.2);">
-                ※ 브라우저 보안 정책(CORS) 때문에 응답이 왔는지까지만 확인할 수 있습니다. 실제 HTTP 상태 코드(200/404/500)와 SSL 인증서 만료일은 이 화면에서 확인할 수 없으니, 필요하면 서버 프록시를 둬야 합니다.
+                ※ <b>30분마다 자동 점검</b>합니다(GitHub Actions가 실제 200/404/500 코드와 응답 시간을 측정해 status.json에 기록, SSL·도메인 만료일은 하루 1회 갱신). 버튼을 누르면 최신 값을 다시 불러오며, 값은 <b>최대 30분 늦을 수 있습니다</b>.
             </p>
             <div id="health-site-list" class="health-grid" style="max-height: 450px; overflow-y: auto; padding-right: 0.5rem;">
                 <!-- Health items populated dynamically -->
             </div>
+            <div id="health-status-line" class="monitor-status-line" style="margin-top: 0.9rem; justify-content: center;">값을 불러오는 중…</div>
         </div>
     </div>
 
@@ -446,6 +462,6 @@
     <div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
 
     <!-- JS Logic -->
-    <script src="app.js?v=20261209_4"></script>
+    <script src="app.js?v=20261209_5"></script>
 </body>
 </html>

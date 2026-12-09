@@ -1693,3 +1693,111 @@ textarea.form-control {
 
 
 
+
+/* ==== 관제 상태 (status.json · certs.json 실측값) ==== */
+.monitor-status-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    padding: 0.55rem 0.9rem;
+    margin: 0 0 1.2rem 0;
+    border-radius: 10px;
+    background: rgba(13, 148, 136, 0.06);
+    border: 1px solid rgba(13, 148, 136, 0.18);
+}
+
+.monitor-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex: 0 0 auto;
+}
+.monitor-status-dot.ok { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.7); }
+.monitor-status-dot.warn { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.7); }
+.monitor-status-dot.error { background: #f43f5e; box-shadow: 0 0 8px rgba(244, 63, 94, 0.7); }
+
+.monitor-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin: 0 0 0.8rem 0;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #be123c;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.monitor-banner[hidden] { display: none; }
+[data-theme="dark"] .monitor-banner { color: #fda4af; }
+.monitor-banner-icon { font-size: 1rem; }
+.monitor-banner-btn {
+    margin-left: auto;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(244, 63, 94, 0.5);
+    background: rgba(244, 63, 94, 0.12);
+    color: inherit;
+    transition: var(--transition);
+}
+.monitor-banner-btn:hover { background: rgba(244, 63, 94, 0.22); }
+
+.monitor-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 0.8rem 0;
+}
+
+.monitor-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.16rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.monitor-badge.ok { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #047857; }
+.monitor-badge.warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); color: #b45309; }
+.monitor-badge.danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.5); color: #be123c; }
+.monitor-badge.muted { background: rgba(100, 116, 139, 0.1); border-color: rgba(100, 116, 139, 0.25); color: #475569; }
+[data-theme="dark"] .monitor-badge.ok { color: #6ee7b7; }
+[data-theme="dark"] .monitor-badge.warn { color: #fbbf24; }
+[data-theme="dark"] .monitor-badge.danger { color: #fda4af; }
+[data-theme="dark"] .monitor-badge.muted { color: #cbd5e1; }
+
+/* 수익·방문자 직접 입력 KPI — 기본 접힘 */
+.kpi-details {
+    margin-bottom: 1.5rem;
+    border: 1px dashed var(--card-border);
+    border-radius: 12px;
+    padding: 0.1rem 0.9rem;
+}
+.kpi-summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 0.7rem 0;
+    list-style: none;
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+}
+.kpi-summary::-webkit-details-marker { display: none; }
+.kpi-summary::before { content: "▸"; }
+.kpi-details[open] .kpi-summary::before { content: "▾"; }
+.kpi-summary-note { font-weight: 500; font-size: 0.75rem; opacity: 0.8; }

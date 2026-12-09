@@ -2,7 +2,63 @@
 const CREATOR_NAME = "줌덕잉";
 
 // Pre-seeded sites list
+// featured: true 인 항목은 목록·카드 그리드에서 항상 상단에 고정됩니다.
 const DEFAULT_SITES = [
+    {
+        id: "k-portrait-studio",
+        name: "K-Portrait Studio",
+        url: "https://k-portrait.cloud",
+        category: "ai",
+        status: "active",
+        desc: "셀카 한 장으로 AI 프로필·헤드샷·여권·증명사진을 만들어 주는 사진 생성 서비스. 6가지 스타일과 국가별 여권 규격 크롭, 6개 언어 안내를 지원하고 토스페이먼츠·PayPal로 이용권을 판매합니다.",
+        tags: ["AI Portrait", "Headshot", "Passport Photo", "Toss Payments", "PayPal"],
+        dateAdded: "2026-12-07T09:00:00Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "AI Profile Photo & Passport",
+        logoIcon: "📸",
+        founderName: CREATOR_NAME,
+        momGrowth: 0,
+        featured: true
+    },
+    {
+        id: "nakwon-house",
+        name: "낙원하우스 (NAKWON HOUSE)",
+        url: "https://nakwon-house.vercel.app",
+        category: "business",
+        status: "active",
+        desc: "서울 마포구에서 운영하는 외국인도시민박업 게스트하우스 낙원하우스의 소개 사이트. 객실·위치·예약 안내를 한 페이지에서 보여 줍니다.",
+        tags: ["Guesthouse", "Hospitality", "Booking", "Vercel"],
+        dateAdded: "2026-11-20T09:00:00Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "Guesthouse & Hospitality",
+        logoIcon: "🏠",
+        founderName: CREATOR_NAME,
+        momGrowth: 0,
+        featured: true
+    },
+    {
+        id: "aioscore-kr",
+        name: "AIO Score (에이아이오 스코어)",
+        url: "https://aioscore.kr",
+        category: "ai",
+        status: "active",
+        desc: "차세대 AI 검색 엔진(Perplexity, ChatGPT, Gemini, Claude 등)의 브랜드 및 웹사이트 노출 지수(AIO Score) 측정 서비스. AI 답변 엔진에서의 브랜드점유율과 가시성을 실시간 인덱싱하여 분석 리포트를 제공합니다.",
+        tags: ["AIO", "SEO AI", "AI Search Index", "Analytics", "Brand Score"],
+        dateAdded: "2026-08-18T10:20:00Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        askingPrice: "3,000만원",
+        niche: "AI Search Engine Optimization (AIO)",
+        logoIcon: "📈",
+        founderName: CREATOR_NAME,
+        momGrowth: 0,
+        domainExpires: "2027-09-10",
+        sslExpires: "2027-09-10",
+        gaId: "G-AIOSCOREK",
+        featured: true
+    },
     {
         id: "mirai-studio",
         name: "MIRAI STUDIO (미래 스튜디오)",
@@ -272,26 +328,6 @@ const DEFAULT_SITES = [
         gaId: "G-CALLOCKAI"
     },
     {
-        id: "aioscore-kr",
-        name: "AIO Score (에이아이오 스코어)",
-        url: "https://aioscore.kr",
-        category: "ai",
-        status: "active",
-        desc: "차세대 AI 검색 엔진(Perplexity, ChatGPT, Gemini, Claude 등)의 브랜드 및 웹사이트 노출 지수(AIO Score) 측정 서비스. AI 답변 엔진에서의 브랜드점유율과 가시성을 실시간 인덱싱하여 분석 리포트를 제공합니다.",
-        tags: ["AIO", "SEO AI", "AI Search Index", "Analytics", "Brand Score"],
-        dateAdded: "2026-08-18T10:20:00Z",
-        monthlyRevenue: 0,
-        monthlyVisitors: 0,
-        askingPrice: "3,000만원",
-        niche: "AI Search Engine Optimization (AIO)",
-        logoIcon: "📈",
-        founderName: CREATOR_NAME,
-        momGrowth: 0,
-        domainExpires: "2027-09-10",
-        sslExpires: "2027-09-10",
-        gaId: "G-AIOSCOREK"
-    },
-    {
         id: "aegissecai-xyz",
         name: "AegisSec AI (이지스섹 AI)",
         url: "https://aegissecai.xyz",
@@ -369,48 +405,40 @@ document.addEventListener("DOMContentLoaded", () => {
     setupEventListeners();
 });
 
+// URL 중복 판단용 비교 값 (프로토콜·www·끝슬래시·대소문자 차이 무시)
+function normalizeUrl(url) {
+    return String(url || "")
+        .trim()
+        .toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .replace(/^www\./, "")
+        .replace(/\/+$/, "");
+}
+
 // Load from LocalStorage or default
 function loadSites() {
     const saved = localStorage.getItem("allre_sites");
     if (saved) {
         try {
             sites = JSON.parse(saved);
+            if (!Array.isArray(sites)) throw new Error("allre_sites 형식이 올바르지 않습니다.");
 
             let needsSave = false;
+            const dataVersion = Number(localStorage.getItem("allre_data_version") || 1);
+
+            // 1) 기본 목록 중 저장된 목록에 없는 것만 추가합니다.
+            //    id가 없어도 같은 URL이 이미 있으면 건너뜀 (URL 기준 중복 방지).
             DEFAULT_SITES.forEach(defaultSite => {
-                const existingIndex = sites.findIndex(s => s.id === defaultSite.id);
-                if (existingIndex === -1) {
-                    sites.push({ ...defaultSite });
-                    needsSave = true;
-                } else if (["pharmgenix-xyz", "voxiai-xyz", "voiscely-xyz", "callock-ai-kr", "aioscore-kr", "aegissecai-xyz", "ending-lock"].includes(defaultSite.id)) {
-                    sites[existingIndex] = { ...defaultSite };
-                    needsSave = true;
-                }
-            });
-            sites.forEach(site => {
-                const defaultMatch = DEFAULT_SITES.find(d => d.id === site.id);
-                if (defaultMatch) {
-                    site.tags = defaultMatch.tags;
-                    if (defaultMatch.logoIcon) site.logoIcon = defaultMatch.logoIcon;
-                    needsSave = true;
-                }
-                if (site.id === "mirai-studio" && (!site.gaId || site.gaId === "529963349")) {
-                    site.gaId = "G-NPZW5DX2NJ";
-                    needsSave = true;
-                }
-                if (!site.isGaRealData && site.monthlyVisitors !== 0) {
-                    site.monthlyVisitors = 0;
-                    needsSave = true;
-                }
-                if (site.monthlyRevenue === undefined) {
-                    site.monthlyRevenue = 0;
+                const existsById = sites.some(s => s.id === defaultSite.id);
+                const existsByUrl = sites.some(s => normalizeUrl(s.url) === normalizeUrl(defaultSite.url));
+                if (!existsById && !existsByUrl) {
+                    sites.push({ ...defaultSite, tags: [...(defaultSite.tags || [])] });
                     needsSave = true;
                 }
             });
 
-            // 1회성 데이터 정리(v2): 예전에 저장된 데모용 타인 이름과 가짜 수익·방문자·성장률을
+            // 2) 1회성 데이터 정리(v2): 예전에 저장된 데모용 타인 이름과 가짜 수익·방문자·성장률을
             // 실제 상태(창업자=본인 브랜드, 미집계 지표=0)로 교체합니다.
-            const dataVersion = Number(localStorage.getItem("allre_data_version") || 1);
             if (dataVersion < 2) {
                 const seedIds = DEFAULT_SITES.map(d => d.id);
                 sites.forEach(site => {
@@ -420,18 +448,50 @@ function loadSites() {
                     site.momGrowth = 0;
                     if (!site.isGaRealData) site.monthlyVisitors = 0;
                 });
-                localStorage.setItem("allre_data_version", "2");
                 needsSave = true;
+            }
+
+            // 3) 빠진 필드만 보완합니다. 사용자가 고쳐 저장한 값은 건드리지 않습니다.
+            sites.forEach(site => {
+                const defaultMatch = DEFAULT_SITES.find(d => d.id === site.id);
+                if (!site.name && defaultMatch) { site.name = defaultMatch.name; needsSave = true; }
+                if (!site.desc && defaultMatch) { site.desc = defaultMatch.desc; needsSave = true; }
+                if ((!Array.isArray(site.tags) || site.tags.length === 0) && defaultMatch && defaultMatch.tags) {
+                    site.tags = [...defaultMatch.tags];
+                    needsSave = true;
+                }
+                if (!site.logoIcon && defaultMatch && defaultMatch.logoIcon) {
+                    site.logoIcon = defaultMatch.logoIcon;
+                    needsSave = true;
+                }
+                // 예전에 Property ID가 Measurement ID 칸에 잘못 들어간 값만 교정합니다.
+                if (site.id === "mirai-studio" && site.gaId === "529963349") {
+                    site.gaId = "G-NPZW5DX2NJ";
+                    needsSave = true;
+                }
+                if (site.monthlyRevenue === undefined) { site.monthlyRevenue = 0; needsSave = true; }
+                if (site.monthlyVisitors === undefined) { site.monthlyVisitors = 0; needsSave = true; }
+                if (site.momGrowth === undefined) { site.momGrowth = 0; needsSave = true; }
+                if (defaultMatch && defaultMatch.featured && !site.featured) {
+                    site.featured = true;
+                    needsSave = true;
+                }
+            });
+
+            if (dataVersion < 3) {
+                localStorage.setItem("allre_data_version", "3");
             }
             if (needsSave) {
                 saveSites();
             }
         } catch (e) {
             console.error("Failed to parse saved sites, loading defaults.", e);
-            sites = [...DEFAULT_SITES];
+            sites = DEFAULT_SITES.map(s => ({ ...s, tags: [...(s.tags || [])] }));
+            saveSites();
         }
     } else {
-        sites = [...DEFAULT_SITES];
+        sites = DEFAULT_SITES.map(s => ({ ...s, tags: [...(s.tags || [])] }));
+        localStorage.setItem("allre_data_version", "3");
         saveSites();
     }
 }
@@ -650,8 +710,11 @@ function renderSites() {
         return matchesCategory && matchesTag && matchesSearch;
     });
 
-    // 2. Sort
+    // 2. Sort — 고정(featured) 사이트를 먼저 두고, 그 안에서 선택한 기준으로 정렬합니다.
     filtered.sort((a, b) => {
+        const featuredA = a.featured ? 1 : 0;
+        const featuredB = b.featured ? 1 : 0;
+        if (featuredA !== featuredB) return featuredB - featuredA;
         if (currentSort === "name") {
             return a.name.localeCompare(b.name);
         } else if (currentSort === "dateNew") {
@@ -750,10 +813,12 @@ function createPremiumCardHtml(site) {
     
     // Check if askingPrice is specified to show For Sale badge
     const hasSaleBadge = site.askingPrice ? `<span class="premium-sale-badge">For Sale</span>` : "";
+    const featuredBadge = site.featured ? `<span class="premium-featured-badge" title="주요 사이트로 상단 고정됨">📌 고정</span>` : "";
 
     return `
         <div class="premium-card">
             <div class="premium-card-click-area" onclick="window.open('${site.url}', '_blank')"></div>
+            ${featuredBadge}
             ${hasSaleBadge}
             <div class="premium-card-header">
                 ${avatarHtml}
@@ -970,7 +1035,7 @@ function getCategoryLabel(cat) {
 }
 
 function escapeHtml(unsafe) {
-    return unsafe
+    return String(unsafe === undefined || unsafe === null ? "" : unsafe)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")

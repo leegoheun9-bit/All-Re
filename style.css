@@ -1319,6 +1319,47 @@ textarea.form-control {
     border: none;
 }
 
+/* 상단 고정(featured) 사이트 표시 */
+.premium-featured-badge {
+    position: absolute;
+    top: 0.8rem;
+    right: 3.6rem;
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    font-size: 0.625rem;
+    font-weight: 800;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    letter-spacing: 0.2px;
+}
+
+[data-theme="light"] .premium-featured-badge {
+    background: #ede9fe;
+    color: #6d28d9;
+    border: none;
+}
+
+/* 수신함 데모 배지 */
+.demo-badge {
+    display: inline-block;
+    margin-right: 0.4rem;
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.65rem;
+    font-weight: 800;
+    vertical-align: middle;
+}
+
+[data-theme="light"] .demo-badge {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #fcd34d;
+}
+
 .premium-stats-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

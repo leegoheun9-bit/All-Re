@@ -1728,6 +1728,209 @@ function renderHealthGrid() {
 }
 
 // ----------------------------------------------------
+// Google Analytics 4 (GA4) Data API Real-time Integration
+// ----------------------------------------------------
+let ga4Config = {
+    token: "",
+    defaultProperty: "529963349"
+};
+
+function loadGa4Config() {
+    const saved = localStorage.getItem("allre_ga4_config");
+    if (saved) {
+        try {
+            ga4Config = JSON.parse(saved);
+            if (!ga4Config.defaultProperty) {
+                ga4Config.defaultProperty = "529963349";
+            }
+        } catch (e) {
+            console.error("Failed to parse GA4 config", e);
+        }
+    } else {
+        ga4Config = { token: "", defaultProperty: "529963349" };
+        saveGa4Config("", "529963349");
+    }
+}
+
+function saveGa4Config(token, defaultProperty) {
+    ga4Config = { token, defaultProperty };
+    localStorage.setItem("allre_ga4_config", JSON.stringify(ga4Config));
+}
+
+function openGa4Modal() {
+    loadGa4Config();
+    document.getElementById("ga4-api-token").value = ga4Config.token || "";
+    document.getElementById("ga4-default-property").value = ga4Config.defaultProperty || "";
+    document.getElementById("ga4-modal").classList.add("active");
+}
+
+function closeGa4Modal() {
+    document.getElementById("ga4-modal").classList.remove("active");
+}
+
+function handleGoogleSignIn() {
+    if (typeof google === "undefined" || !google.accounts || !google.accounts.oauth2) {
+        alert("구글 라이브러리를 불러오는 중입니다. 1초 후 다시 시도해 주세요.");
+        return;
+    }
+
+    try {
+        const tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: "1071253912952-sampleclientid.apps.googleusercontent.com",
+            scope: "https://www.googleapis.com/auth/analytics.readonly",
+            callback: (response) => {
+                if (response && response.access_token) {
+                    const token = response.access_token;
+                    const defaultProp = document.getElementById("ga4-default-property").value.trim() || "529963349";
+                    document.getElementById("ga4-api-token").value = token;
+                    saveGa4Config(token, defaultProp);
+                    alert("🎉 구글 계정이 성공적으로 연동되었습니다! 실시간 데이터 동기화를 시작합니다.");
+                    closeGa4Modal();
+                    syncTrafficData();
+                } else {
+                    promptGa4ManualFallback();
+                }
+            }
+        });
+        tokenClient.requestAccessToken({ prompt: "consent" });
+    } catch (e) {
+        promptGa4ManualFallback();
+    }
+}
+
+function promptGa4ManualFallback() {
+    const manualToken = prompt("🔑 구글 인증 또는 Access Token (ya29...)을 입력해 주시면 바로 연동을 완료합니다:");
+    if (manualToken && manualToken.trim()) {
+        const cleanToken = manualToken.trim();
+        document.getElementById("ga4-api-token").value = cleanToken;
+        saveGa4Config(cleanToken, "529963349");
+        alert("🎉 연동이 성공적으로 완료되었습니다! 실시간 트래픽을 동기화합니다.");
+        closeGa4Modal();
+        syncTrafficData();
+    }
+}
+
+async function fetchGa4RealData(propertyId, token) {
+    if (!propertyId || !token) return null;
+    const cleanProp = propertyId.replace("properties/", "");
+    const endpoint = `https://analyticsdata.googleapis.com/v1beta/properties/${cleanProp}:runReport`;
+
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                dateRanges: [{ startDate: "30daysAgo", endDate: "today" }],
+                metrics: [{ name: "activeUsers" }]
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (data.rows && data.rows.length > 0 && data.rows[0].metricValues) {
+            const activeUsers = parseInt(data.rows[0].metricValues[0].value, 10);
+            return isNaN(activeUsers) ? null : activeUsers;
+        }
+        return 0;
+    } catch (err) {
+        console.warn(`GA4 API Fetch Error for property ${cleanProp}:`, err);
+        return null;
+    }
+}
+
+async function syncTrafficData() {
+    const btn = document.getElementById("btn-sync-traffic");
+    const originalText = btn.textContent;
+    btn.textContent = "⏳ 구글 GA4 서버 트래픽 수신 중...";
+    btn.disabled = true;
+
+    loadGa4Config();
+    let totalUpdated = 0;
+    let gaConnectedCount = 0;
+
+    for (const site of sites) {
+        const targetProperty = site.gaId || ga4Config.defaultProperty;
+
+        // Try fetching real GA4 Data API if token & property available
+        if (ga4Config.token && targetProperty) {
+            const realVisitors = await fetchGa4RealData(targetProperty, ga4Config.token);
+            if (realVisitors !== null) {
+                site.monthlyVisitors = realVisitors;
+                site.isGaRealData = true;
+                gaConnectedCount++;
+                totalUpdated++;
+                continue;
+            }
+        }
+
+        // If GA4 real data is not connected or token invalid, set to 0 (No fake numbers)
+        site.monthlyVisitors = 0;
+        site.isGaRealData = false;
+    }
+
+    saveSites();
+    renderStats();
+    renderSites();
+
+    btn.textContent = gaConnectedCount > 0 ? `✅ 구글 GA4 ${gaConnectedCount}개 연동 동기화!` : "✅ 트래픽 측정 동기화 완료!";
+    setTimeout(() => {
+        btn.textContent = originalText;
+        btn.disabled = false;
+    }, 2500);
+}
+
+async function testSingleUrl() {
+    const urlInput = document.getElementById("site-url");
+    const resultDiv = document.getElementById("url-test-result");
+    const rawUrl = urlInput.value.trim();
+
+    if (!rawUrl) {
+        alert("테스트할 URL을 먼저 입력해 주세요.");
+        return;
+    }
+
+    const target = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl;
+
+    resultDiv.style.display = "block";
+    resultDiv.style.color = "#93c5fd";
+    resultDiv.textContent = "⏳ 서버 응답 확인 중...";
+
+    const startTime = performance.now();
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), PING_TIMEOUT_MS);
+
+        try {
+            await fetch(target, { method: "HEAD", signal: controller.signal, mode: "no-cors", cache: "no-store" });
+        } catch (headErr) {
+            if (headErr.name === "AbortError") throw headErr;
+            // HEAD를 막는 서버도 있어 GET으로 한 번 더 확인합니다.
+            await fetch(target, { method: "GET", signal: controller.signal, mode: "no-cors", cache: "no-store" });
+        }
+        clearTimeout(timeoutId);
+        const duration = Math.round(performance.now() - startTime);
+
+        resultDiv.style.color = "#6ee7b7";
+        resultDiv.textContent = `응답 있음 (${duration}ms) · 응답은 왔지만 상태 코드(200/404/500)는 브라우저 보안상 확인할 수 없습니다.`;
+    } catch (err) {
+        const duration = Math.round(performance.now() - startTime);
+        if (err.name === "AbortError") {
+            resultDiv.style.color = "#fbbf24";
+            resultDiv.textContent = `응답 없음 (${PING_TIMEOUT_MS / 1000}초 초과) — 서버가 응답하지 않았거나 접속이 차단되었습니다.`;
+        } else {
+            resultDiv.style.color = "#fb7185";
+            resultDiv.textContent = `연결 실패 — 응답을 받지 못했습니다. 주소·DNS·HTTPS 설정을 확인해 주세요. (${duration}ms)`;
+        }
+    }
+}
+
+// ----------------------------------------------------
 // Central Inbox (Notifications & Customer Inquiries)
 // ----------------------------------------------------
 // 통합 알림 수신함 기본값 — 데모용 가짜 문의/경고는 두지 않고, 실제 접수된 문의만 쌓입니다.

@@ -7,7 +7,7 @@ const DEFAULT_SITES = [
     {
         id: "k-portrait-studio",
         name: "K-Portrait Studio",
-        url: "https://k-portrait.cloud",
+        url: "https://www.k-portrait.cloud",
         category: "ai",
         status: "active",
         desc: "셀카 한 장으로 AI 프로필·헤드샷·여권·증명사진을 만들어 주는 사진 생성 서비스. 6가지 스타일과 국가별 여권 규격 크롭, 6개 언어 안내를 지원하고 토스페이먼츠·PayPal로 이용권을 판매합니다.",
@@ -80,7 +80,7 @@ const DEFAULT_SITES = [
     {
         id: "echo-shadowing",
         name: "Echo Shadowing (실시간 AI 다국어 섀도잉 발음 튜터)",
-        url: "https://echoshadow.life/",
+        url: "https://echoshadow.life",
         category: "ai",
         status: "active",
         desc: "사용자의 발음을 실시간으로 듣고 원어민 발음과의 유사도를 분석하여 정밀한 피드백을 제공하는 AI 외국어 학습 섀도잉 튜터 서비스입니다.",
@@ -149,7 +149,7 @@ const DEFAULT_SITES = [
         id: "bridge-global-ai",
         name: "Bridge Global AI (브릿지 글로벌 AI)",
         url: "https://b-globalai.live",
-        category: "ai",
+        category: "business",
         status: "active",
         desc: "글로벌 무역 언어 장벽 해소를 위한 0.1초 음성 실시간 번역, 인코텀즈 위험 분석 및 AI 회의록 자동 생성 B2B 무역 플랫폼입니다.",
         tags: ["Voice API", "B2B Translation", "Trade AI", "NLP"],
@@ -291,7 +291,7 @@ const DEFAULT_SITES = [
         id: "voiscely-xyz",
         name: "Voiscely (보이스셀리)",
         url: "https://voiscely.xyz",
-        category: "ai",
+        category: "utility",
         status: "active",
         desc: "24/7 지능형 실시간 음성 에이전트 및 고객 상담 자동화 플랫폼. 양방향 음성 대화 엔진을 통해 고객 응대, 예약 관리, 해피콜 및 outbound 영업 통화를 인공지능이 자동 처리합니다.",
         tags: ["AI Voice Call", "Conversational AI", "Speech Recognition", "Callbot", "Customer Agent"],
@@ -311,7 +311,7 @@ const DEFAULT_SITES = [
         id: "callock-ai-kr",
         name: "Callock AI (콜락 AI)",
         url: "https://callock.ai.kr",
-        category: "ai",
+        category: "business",
         status: "active",
         desc: "실시간 보이스피싱 및 딥페이크 음성 사기 방지 보안 플랫폼. 통화 음성 신호의 고주파 스펙트럼과 변조 패턴을 실시간 분석하여 보이스피싱과 스팸 전화 위험을 차단합니다.",
         tags: ["Security AI", "Call Protection", "Voice Anti-Phishing", "Spam Filter", "Deepfake Detect"],
@@ -331,7 +331,7 @@ const DEFAULT_SITES = [
         id: "aegissecai-xyz",
         name: "AegisSec AI (이지스섹 AI)",
         url: "https://aegissecai.xyz",
-        category: "ai",
+        category: "business",
         status: "active",
         desc: "AI 웹사이트 비침해(Passive) 보안 진단 및 원클릭 패치 솔루션. 서버 부하 없이 실시간 SSL, 보안 헤더, 쿠키, DNS 취약점을 진단하고 Nginx/Apache 맞춤 원클릭 조치 코드 및 보안 진단서 리포트를 제공합니다.",
         tags: ["Security AI", "Passive Scan", "SSL & Header Audit", "Auto Patch", "Web Security"],
@@ -350,7 +350,7 @@ const DEFAULT_SITES = [
     {
         id: "ending-lock",
         name: "Ending-Lock (엔딩락)",
-        url: "https://www.endinglock.life/",
+        url: "https://www.endinglock.life",
         category: "business",
         status: "active",
         desc: "존엄한 생애 마무리와 소중한 가족을 위한 한국형 웰다잉 & 디지털 엔딩노트 플랫폼. 사전연명의료의향서, 장례 의향, 사후 메시지 보관(타임캡슐), 유산 상속 및 법률 공증 매칭 솔루션을 제공합니다.",
@@ -366,6 +366,144 @@ const DEFAULT_SITES = [
         domainExpires: "2027-08-28",
         sslExpires: "2027-08-28",
         gaId: "G-ENDINGLOCK"
+    },
+    // --- 저장소만 있고 배포 도메인이 확인되지 않은 프로젝트 (상태: 개발 중) ---
+    // 상태를 "운영 중"으로 올리지 않습니다. 도메인이 생기면 URL과 상태만 바꿔 주세요.
+    {
+        id: "dev-tubeinsight",
+        name: "TubeInsight",
+        url: "https://github.com/leegoheun9-bit/TubeInsight",
+        category: "business",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "TubeInsight 프로젝트 저장소(Python). 배포 도메인은 아직 확인되지 않아 저장소 링크로만 등록했습니다.",
+        tags: ["GitHub", "저장소만", "개발 중"],
+        dateAdded: "2026-09-02T09:29:36Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "🐙",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
+    {
+        id: "dev-lumiere-ai-fitting",
+        name: "Lumiere AI Fitting",
+        url: "https://github.com/leegoheun9-bit/lumiere-ai-fitting",
+        category: "ai",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "MediaPipe를 이용한 웹 가상 피팅(얼굴·손·귀걸이·렌즈·가방·전신) 프로젝트 저장소. 배포 도메인은 아직 확인되지 않았습니다.",
+        tags: ["GitHub", "MediaPipe", "저장소만", "개발 중"],
+        dateAdded: "2026-05-18T15:31:16Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "👗",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
+    {
+        id: "dev-fanhub",
+        name: "FanHub",
+        url: "https://github.com/leegoheun9-bit/my-antigravity-k_fanhub",
+        category: "business",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "FanHub 프로젝트 저장소(Python). 배포 도메인은 아직 확인되지 않아 저장소 링크로만 등록했습니다.",
+        tags: ["GitHub", "저장소만", "개발 중"],
+        dateAdded: "2026-04-11T05:41:04Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "🐙",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
+    {
+        id: "dev-real-estate",
+        name: "Real Estate (부동산 관리)",
+        url: "https://github.com/leegoheun9-bit/real-estate",
+        category: "business",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "임대인이 관리하기 편하게 만든 부동산 관리 앱 프로젝트 저장소. 배포 도메인은 아직 확인되지 않았습니다.",
+        tags: ["GitHub", "부동산", "저장소만", "개발 중"],
+        dateAdded: "2026-05-22T07:27:33Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "🏢",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
+    {
+        id: "dev-brick-drop",
+        name: "Brick Drop",
+        url: "https://github.com/leegoheun9-bit/brick-drop",
+        category: "game",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "레트로 테트리스 스타일 게임 프로젝트 저장소. 배포 도메인은 아직 확인되지 않았습니다.",
+        tags: ["GitHub", "Game", "저장소만", "개발 중"],
+        dateAdded: "2026-02-13T07:58:42Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "🧱",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
+    {
+        id: "dev-global-space-plane-game",
+        name: "Global Space Plane Game",
+        url: "https://github.com/leegoheun9-bit/global-space-plane-game",
+        category: "game",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "HTML로 만든 우주 비행기 게임 프로젝트 저장소. 배포 도메인은 아직 확인되지 않았습니다.",
+        tags: ["GitHub", "Game", "저장소만", "개발 중"],
+        dateAdded: "2026-08-16T13:33:17Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "🚀",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
+    {
+        id: "dev-runvoice-note",
+        name: "RunVoice Note",
+        url: "https://github.com/leegoheun9-bit/RunVoice-Note-",
+        category: "utility",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "RunVoice Note 프로젝트 저장소(JavaScript). 배포 도메인은 아직 확인되지 않아 저장소 링크로만 등록했습니다.",
+        tags: ["GitHub", "저장소만", "개발 중"],
+        dateAdded: "2026-08-14T05:28:57Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "🎙️",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
+    {
+        id: "dev-yourcarricature",
+        name: "Your Carricature",
+        url: "https://github.com/leegoheun9-bit/yourcarricature",
+        category: "ai",
+        status: "dev",
+        statusNote: "개발 중(저장소만)",
+        desc: "사진을 재미있는 캐리커처로 바꾸는 프로젝트 저장소. 배포 도메인은 아직 확인되지 않았습니다.",
+        tags: ["GitHub", "Caricature", "저장소만", "개발 중"],
+        dateAdded: "2026-02-22T00:41:54Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "저장소만 (Live URL 미확인)",
+        logoIcon: "🎨",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
     }
 ];
 
@@ -481,6 +619,18 @@ function loadSites() {
             if (dataVersion < 3) {
                 localStorage.setItem("allre_data_version", "3");
             }
+
+            // 4) v4: 확정 목록의 카테고리와 맞춥니다. 이름·설명·메모 등 사용자가 고친 값은 건드리지 않습니다.
+            if (dataVersion < 4) {
+                sites.forEach(site => {
+                    const defaultMatch = DEFAULT_SITES.find(d => d.id === site.id);
+                    if (defaultMatch && defaultMatch.category && site.category !== defaultMatch.category) {
+                        site.category = defaultMatch.category;
+                        needsSave = true;
+                    }
+                });
+                localStorage.setItem("allre_data_version", "4");
+            }
             if (needsSave) {
                 saveSites();
             }
@@ -491,7 +641,7 @@ function loadSites() {
         }
     } else {
         sites = DEFAULT_SITES.map(s => ({ ...s, tags: [...(s.tags || [])] }));
-        localStorage.setItem("allre_data_version", "3");
+        localStorage.setItem("allre_data_version", "4");
         saveSites();
     }
 }
@@ -711,10 +861,19 @@ function renderSites() {
     });
 
     // 2. Sort — 고정(featured) 사이트를 먼저 두고, 그 안에서 선택한 기준으로 정렬합니다.
+    //    고정된 사이트끼리는 기본 목록에 정한 순서(K-Portrait → 낙원하우스 → AIO Score)를 따릅니다.
+    const featuredRank = (site) => {
+        const idx = DEFAULT_SITES.findIndex(d => d.id === site.id);
+        return idx === -1 ? 999 : idx;
+    };
     filtered.sort((a, b) => {
         const featuredA = a.featured ? 1 : 0;
         const featuredB = b.featured ? 1 : 0;
         if (featuredA !== featuredB) return featuredB - featuredA;
+        if (featuredA === 1) {
+            const rankDiff = featuredRank(a) - featuredRank(b);
+            if (rankDiff !== 0) return rankDiff;
+        }
         if (currentSort === "name") {
             return a.name.localeCompare(b.name);
         } else if (currentSort === "dateNew") {
@@ -814,6 +973,8 @@ function createPremiumCardHtml(site) {
     // Check if askingPrice is specified to show For Sale badge
     const hasSaleBadge = site.askingPrice ? `<span class="premium-sale-badge">For Sale</span>` : "";
     const featuredBadge = site.featured ? `<span class="premium-featured-badge" title="주요 사이트로 상단 고정됨">📌 고정</span>` : "";
+    // 저장소만 있는 프로젝트처럼 상태를 사실대로 보여 줘야 하는 경우의 배지
+    const statusBadge = site.statusNote ? `<span class="premium-status-badge">${escapeHtml(site.statusNote)}</span>` : "";
 
     return `
         <div class="premium-card">
@@ -825,6 +986,7 @@ function createPremiumCardHtml(site) {
                 <div class="premium-title-group">
                     <h3 class="premium-title" title="${escapeHtml(site.name)}">${escapeHtml(site.name)}</h3>
                     <span class="premium-niche">${escapeHtml(nicheText)}</span>
+                    ${statusBadge}
                 </div>
             </div>
             <div class="premium-stats-row">

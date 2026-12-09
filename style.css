@@ -1340,6 +1340,25 @@ textarea.form-control {
     border: none;
 }
 
+/* 상태 배지 (예: 개발 중(저장소만)) */
+.premium-status-badge {
+    display: inline-block;
+    margin-top: 0.3rem;
+    background: rgba(245, 158, 11, 0.12);
+    color: #d97706;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+[data-theme="light"] .premium-status-badge {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #fcd34d;
+}
+
 /* 수신함 데모 배지 */
 .demo-badge {
     display: inline-block;

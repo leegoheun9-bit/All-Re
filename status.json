@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T14:29:23.923Z",
+  "generatedAt": "2026-12-09T14:49:58.052Z",
   "total": 21,
   "down": 0,
   "sites": [
@@ -9,7 +9,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 1198,
+      "ms": 1689,
       "error": null,
       "finalUrl": "https://www.k-portrait.cloud/"
     },
@@ -19,7 +19,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 92,
+      "ms": 119,
       "error": null,
       "finalUrl": "https://nakwon-house.vercel.app/"
     },
@@ -29,7 +29,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 889,
+      "ms": 2543,
       "error": null,
       "finalUrl": "https://www.aioscore.kr/"
     },
@@ -39,7 +39,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 296,
+      "ms": 928,
       "error": null,
       "finalUrl": "https://miraistudio.co.kr/"
     },
@@ -49,7 +49,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 983,
+      "ms": 2717,
       "error": null,
       "finalUrl": "https://www.cartuningai.shop/"
     },
@@ -59,7 +59,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1373,
+      "ms": 2277,
       "error": null,
       "finalUrl": "https://www.aegissecai.xyz/"
     },
@@ -69,7 +69,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 541,
+      "ms": 1534,
       "error": null,
       "finalUrl": "https://echoshadow.life/"
     },
@@ -79,7 +79,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 540,
+      "ms": 976,
       "error": null,
       "finalUrl": "https://v-taxflow.cloud/"
     },
@@ -89,7 +89,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 236,
+      "ms": 733,
       "error": null,
       "finalUrl": "https://magickidsar.com/"
     },
@@ -99,7 +99,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 667,
+      "ms": 853,
       "error": null,
       "finalUrl": "https://petpicai.art/"
     },
@@ -109,7 +109,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 659,
+      "ms": 1215,
       "error": null,
       "finalUrl": "https://b-globalai.live/"
     },
@@ -119,7 +119,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 653,
+      "ms": 821,
       "error": null,
       "finalUrl": "https://carevisionai.co.kr/"
     },
@@ -129,7 +129,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 699,
+      "ms": 888,
       "error": null,
       "finalUrl": "https://repurposeai.live/"
     },
@@ -139,7 +139,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 571,
+      "ms": 1159,
       "error": null,
       "finalUrl": "https://creatorguard.cloud/"
     },
@@ -149,7 +149,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 305,
+      "ms": 889,
       "error": null,
       "finalUrl": "https://nabulaarc.xyz/"
     },
@@ -159,7 +159,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1286,
+      "ms": 1995,
       "error": null,
       "finalUrl": "https://www.pharmgenix.xyz/"
     },
@@ -169,7 +169,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 2818,
+      "ms": 1435,
       "error": null,
       "finalUrl": "https://voxiai.xyz/"
     },
@@ -179,7 +179,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 660,
+      "ms": 537,
       "error": null,
       "finalUrl": "https://voiscely.xyz/"
     },
@@ -189,7 +189,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 524,
+      "ms": 679,
       "error": null,
       "finalUrl": "https://callock.ai.kr/"
     },
@@ -199,7 +199,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 662,
+      "ms": 862,
       "error": null,
       "finalUrl": "https://www.endinglock.life/"
     },
@@ -209,7 +209,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 665,
+      "ms": 756,
       "error": null,
       "finalUrl": "https://all-re.cloud/"
     }

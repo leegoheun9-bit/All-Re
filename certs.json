@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-09T14:30:56.475Z",
+  "generatedAt": "2026-12-09T14:50:35.412Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
-      "sslExpiresAt": "2027-02-21T16:27:50Z",
+      "sslExpiresAt": "2027-02-21T16:27:50.000Z",
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-22T10:55:15.476Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
@@ -12,54 +12,52 @@
     },
     {
       "host": "nakwon-house.vercel.app",
-      "sslExpiresAt": "2027-01-29T11:46:09Z",
+      "sslExpiresAt": "2027-01-29T11:46:09.000Z",
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": null,
       "domainRegistrar": null,
       "sslDaysLeft": 50,
-      "domainDaysLeft": null,
-      "domainError": "HTTP 400"
+      "domainDaysLeft": null
     },
     {
       "host": "aioscore.kr",
-      "sslExpiresAt": "2027-03-03T02:55:01Z",
+      "sslExpiresAt": "2027-03-03T02:55:01.000Z",
       "sslIssuer": "Let's Encrypt",
-      "domainExpiresAt": "2027-08-01T15:00:00Z",
+      "domainExpiresAt": "2027-08-01T15:00:00.000Z",
       "domainRegistrar": null,
       "sslDaysLeft": 83,
       "domainDaysLeft": 235
     },
     {
       "host": "miraistudio.co.kr",
-      "sslExpiresAt": "2027-02-10T04:27:56Z",
+      "sslExpiresAt": "2027-02-10T04:27:56.000Z",
       "sslIssuer": "Google Trust Services",
-      "domainExpiresAt": "2027-05-18T15:00:00Z",
+      "domainExpiresAt": "2027-05-18T15:00:00.000Z",
       "domainRegistrar": null,
       "sslDaysLeft": 62,
       "domainDaysLeft": 160
     },
     {
       "host": "cartuningai.shop",
-      "sslExpiresAt": "2027-02-15T06:33:41Z",
+      "sslExpiresAt": "2027-02-15T06:33:41.000Z",
       "sslIssuer": "Let's Encrypt",
-      "domainExpiresAt": null,
-      "domainRegistrar": null,
+      "domainExpiresAt": "2027-07-13T23:59:59.000Z",
+      "domainRegistrar": "Megazone Corp.",
       "sslDaysLeft": 67,
-      "domainDaysLeft": null,
-      "domainError": "HTTP 429"
+      "domainDaysLeft": 216
     },
     {
       "host": "aegissecai.xyz",
-      "sslExpiresAt": "2027-01-18T21:44:50Z",
+      "sslExpiresAt": "2027-01-18T21:44:50.000Z",
       "sslIssuer": "Let's Encrypt",
-      "domainExpiresAt": "2027-08-20T23:59:59.0Z",
+      "domainExpiresAt": "2027-08-20T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 40,
       "domainDaysLeft": 254
     },
     {
       "host": "echoshadow.life",
-      "sslExpiresAt": "2027-01-16T04:29:39Z",
+      "sslExpiresAt": "2027-01-16T04:29:39.000Z",
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-25T13:20:19.274Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
@@ -68,7 +66,7 @@
     },
     {
       "host": "v-taxflow.cloud",
-      "sslExpiresAt": "2027-01-23T16:29:49Z",
+      "sslExpiresAt": "2027-01-23T16:29:49.000Z",
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-30T10:42:10.608Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
@@ -77,25 +75,25 @@
     },
     {
       "host": "magickidsar.com",
-      "sslExpiresAt": "2027-02-12T16:32:49Z",
+      "sslExpiresAt": "2027-02-12T16:32:49.000Z",
       "sslIssuer": "Google Trust Services",
-      "domainExpiresAt": "2027-05-21T16:49:43Z",
+      "domainExpiresAt": "2027-05-21T16:49:43.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 65,
       "domainDaysLeft": 163
     },
     {
       "host": "petpicai.art",
-      "sslExpiresAt": "2027-01-24T14:33:44Z",
+      "sslExpiresAt": "2027-01-24T14:33:44.000Z",
       "sslIssuer": "Google Trust Services",
-      "domainExpiresAt": "2027-06-30T23:59:59.0Z",
+      "domainExpiresAt": "2027-06-30T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 46,
+      "sslDaysLeft": 45,
       "domainDaysLeft": 203
     },
     {
       "host": "b-globalai.live",
-      "sslExpiresAt": "2027-01-22T12:33:05Z",
+      "sslExpiresAt": "2027-01-22T12:33:05.000Z",
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-27T11:50:23.564Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
@@ -104,16 +102,16 @@
     },
     {
       "host": "carevisionai.co.kr",
-      "sslExpiresAt": "2027-02-10T16:28:29Z",
+      "sslExpiresAt": "2027-02-10T16:28:29.000Z",
       "sslIssuer": "Google Trust Services",
-      "domainExpiresAt": "2027-05-22T15:00:00Z",
+      "domainExpiresAt": "2027-05-22T15:00:00.000Z",
       "domainRegistrar": null,
       "sslDaysLeft": 63,
       "domainDaysLeft": 164
     },
     {
       "host": "repurposeai.live",
-      "sslExpiresAt": "2027-01-23T12:29:58Z",
+      "sslExpiresAt": "2027-01-23T12:29:58.000Z",
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-28T13:18:24.512Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
@@ -122,7 +120,7 @@
     },
     {
       "host": "creatorguard.cloud",
-      "sslExpiresAt": "2027-02-06T18:41:01Z",
+      "sslExpiresAt": "2027-02-06T18:41:01.000Z",
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-07T02:45:46.096Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
@@ -131,52 +129,52 @@
     },
     {
       "host": "nabulaarc.xyz",
-      "sslExpiresAt": "2027-02-24T08:36:44Z",
+      "sslExpiresAt": "2027-02-24T08:36:44.000Z",
       "sslIssuer": "Google Trust Services",
-      "domainExpiresAt": "2027-06-04T23:59:59.0Z",
+      "domainExpiresAt": "2027-06-04T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 76,
       "domainDaysLeft": 177
     },
     {
       "host": "pharmgenix.xyz",
-      "sslExpiresAt": "2027-01-13T02:19:26Z",
+      "sslExpiresAt": "2027-01-13T02:19:26.000Z",
       "sslIssuer": "Let's Encrypt",
-      "domainExpiresAt": "2027-08-15T23:59:59.0Z",
+      "domainExpiresAt": "2027-08-15T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 34,
       "domainDaysLeft": 249
     },
     {
       "host": "voxiai.xyz",
-      "sslExpiresAt": "2027-01-14T01:41:05Z",
+      "sslExpiresAt": "2027-01-14T01:41:05.000Z",
       "sslIssuer": "Let's Encrypt",
-      "domainExpiresAt": "2027-08-14T23:59:59.0Z",
+      "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 35,
       "domainDaysLeft": 248
     },
     {
       "host": "voiscely.xyz",
-      "sslExpiresAt": "2027-01-12T20:55:55Z",
+      "sslExpiresAt": "2027-01-12T20:55:55.000Z",
       "sslIssuer": "Let's Encrypt",
-      "domainExpiresAt": "2027-08-14T23:59:59.0Z",
+      "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 34,
       "domainDaysLeft": 248
     },
     {
       "host": "callock.ai.kr",
-      "sslExpiresAt": "2027-03-03T08:42:04Z",
+      "sslExpiresAt": "2027-03-03T08:42:04.000Z",
       "sslIssuer": "Let's Encrypt",
-      "domainExpiresAt": "2027-08-02T15:00:00Z",
+      "domainExpiresAt": "2027-08-02T15:00:00.000Z",
       "domainRegistrar": null,
       "sslDaysLeft": 83,
       "domainDaysLeft": 236
     },
     {
       "host": "endinglock.life",
-      "sslExpiresAt": "2027-01-27T22:45:05Z",
+      "sslExpiresAt": "2027-01-27T22:45:05.000Z",
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-28T03:48:00.835Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
@@ -185,7 +183,7 @@
     },
     {
       "host": "all-re.cloud",
-      "sslExpiresAt": "2027-02-15T10:24:10Z",
+      "sslExpiresAt": "2027-02-15T10:24:10.000Z",
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-17T02:21:30.839Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",

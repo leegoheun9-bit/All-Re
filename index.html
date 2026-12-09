@@ -10,7 +10,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏆</text></svg>">
 
     <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=20261209_6">
+    <link rel="stylesheet" href="style.css?v=20261209_7">
     <!-- Google Identity Services -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -356,7 +356,7 @@
                 </button>
             </div>
             <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; margin: 0 0 1rem 0; padding: 0.6rem 0.8rem; border-radius: 10px; background: rgba(96, 165, 250, 0.08); border: 1px solid rgba(96, 165, 250, 0.2);">
-                ※ <b>30분마다 자동 점검</b>합니다(GitHub Actions가 실제 200/404/500 코드와 응답 시간을 측정해 status.json에 기록, SSL·도메인 만료일은 하루 1회 갱신). 버튼을 누르면 최신 값을 다시 불러오며, 값은 <b>최대 30분 늦을 수 있습니다</b>.
+                ※ <b>30분마다 자동 점검</b>합니다. 실제 200/404/500 응답 코드와 응답 시간을 측정해 status.json에 기록하고, SSL·도메인 만료일은 하루 1회 갱신합니다. 버튼을 누르면 최신 값을 다시 불러오며, 값은 <b>최대 30분 늦을 수 있습니다</b>.
             </p>
             <div id="health-site-list" class="health-grid" style="max-height: 450px; overflow-y: auto; padding-right: 0.5rem;">
                 <!-- Health items populated dynamically -->
@@ -462,6 +462,6 @@
     <div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
 
     <!-- JS Logic -->
-    <script src="app.js?v=20261209_6"></script>
+    <script src="app.js?v=20261209_7"></script>
 </body>
 </html>

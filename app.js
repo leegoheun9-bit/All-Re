@@ -1515,7 +1515,7 @@ function monitorBadgesHtml(site) {
         const right = info.code !== null
             ? `${info.code}${typeof info.ms === "number" ? ` · ${info.ms}ms` : ""}`
             : info.label;
-        chips.push(`<span class="monitor-badge ${info.state}" title="마지막 점검 ${escapeHtml(formatKstMinute(monitorStatus.generatedAt))} KST">${info.state === "ok" ? "●" : "▲"} ${escapeHtml(right)}</span>`);
+        chips.push(`<span class="monitor-badge ${info.state}" title="마지막 점검 ${escapeHtml(formatKstMinute(monitorStatus.generatedAt))} KST (${escapeHtml(monitorAgeText(monitorAgeMinutes()))})">${info.state === "ok" ? "●" : "▲"} ${escapeHtml(right)}</span>`);
     }
 
     const certs = certBadgesHtml(site.url);
@@ -1560,6 +1560,28 @@ function renderMonitor() {
     renderSites();
 }
 
+// status.json 이 얼마나 오래된 값인지 (분). 자동 점검이 멈추면 화면에 드러냅니다.
+function monitorAgeMinutes() {
+    if (!monitorStatus || !monitorStatus.generatedAt) return null;
+    const t = new Date(monitorStatus.generatedAt).getTime();
+    if (isNaN(t)) return null;
+    return Math.max(0, Math.round((Date.now() - t) / 60000));
+}
+
+function monitorAgeText(minutes) {
+    if (minutes === null) return "";
+    if (minutes < 60) return `${minutes}분 전`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours}시간 전`;
+    return `${Math.floor(hours / 24)}일 전`;
+}
+
+// 90분이 넘으면 자동 점검이 밀리고 있다는 뜻으로 표시합니다.
+function monitorIsStale() {
+    const age = monitorAgeMinutes();
+    return age !== null && age > 90;
+}
+
 function renderMonitorStatusLine() {
     const text = document.getElementById("monitor-status-text");
     const dot = document.getElementById("monitor-status-dot");
@@ -1569,9 +1591,13 @@ function renderMonitorStatusLine() {
         const total = monitorStatus.sites.length;
         const okCount = monitorStatus.sites.filter((entry) => entry.ok).length;
         const downCount = total - okCount;
-        if (dot) dot.className = `monitor-status-dot ${downCount > 0 ? "warn" : "ok"}`;
-        text.textContent = `30분마다 자동 점검 · 마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST · 정상 ${okCount} / ${total}`
-            + (downCount > 0 ? ` · 응답 이상 ${downCount}` : "");
+        const stale = monitorIsStale();
+        if (dot) dot.className = `monitor-status-dot ${stale || downCount > 0 ? "warn" : "ok"}`;
+        const age = `(${monitorAgeText(monitorAgeMinutes())})`;
+        text.textContent = (stale ? "⚠️ 자동 점검 지연 · " : "")
+            + `30분마다 자동 점검 · 마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST ${age} · 정상 ${okCount} / ${total}`
+            + (downCount > 0 ? ` · 응답 이상 ${downCount}` : "")
+            + (stale ? " — 점검이 멈췄는지 확인이 필요합니다" : "");
     } else {
         if (dot) dot.className = "monitor-status-dot error";
         text.textContent = monitorStatusError === "값 없음"
@@ -1582,7 +1608,8 @@ function renderMonitorStatusLine() {
     const footer = document.getElementById("health-status-line");
     if (footer) {
         footer.textContent = monitorStatus
-            ? `30분마다 자동 점검 · 마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST · 값은 최대 30분 늦을 수 있습니다`
+            ? (monitorIsStale() ? "⚠️ 자동 점검이 밀리고 있습니다 · " : "")
+                + `30분마다 자동 점검 · 마지막 점검 ${formatKstMinute(monitorStatus.generatedAt)} KST (${monitorAgeText(monitorAgeMinutes())}) · 값은 최대 30분 늦을 수 있습니다`
             : "30분마다 자동 점검 · 아직 표시할 점검 값이 없습니다";
     }
 }

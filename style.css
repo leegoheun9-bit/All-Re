@@ -1131,6 +1131,36 @@ textarea.form-control {
     border-color: rgba(255, 255, 255, 0.15);
 }
 
+/* 수신함 항목 텍스트 — 라이트/다크 테마 모두에서 읽히게 변수를 사용합니다. */
+.inbox-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.inbox-site {
+    color: #a78bfa;
+}
+
+[data-theme="light"] .inbox-site {
+    color: #6d28d9;
+}
+
+.inbox-sender {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.inbox-message {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    line-height: 1.45;
+    opacity: 0.9;
+}
+
 /* Light Theme Variables */
 [data-theme="light"] {
     --bg-color: #f3f4f6;

@@ -1815,13 +1815,13 @@ function renderInbox() {
         item.innerHTML = `
             <div style="font-size: 1.5rem;">${icon}</div>
             <div style="flex: 1;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
-                    <div style="font-weight: 700; font-size: 0.9rem; color: #a78bfa;">
-                        ${demoBadge}[${escapeHtml(notif.siteName)}] <span style="color: white; font-weight: 500;">${escapeHtml(notif.sender)}</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; gap: 0.5rem;">
+                    <div class="inbox-meta">
+                        ${demoBadge}<span class="inbox-site">[${escapeHtml(notif.siteName)}]</span> <span class="inbox-sender">${escapeHtml(notif.sender)}</span>
                     </div>
-                    <span style="font-size: 0.75rem; color: var(--text-secondary);">${dateFormatted}</span>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary); white-space: nowrap;">${dateFormatted}</span>
                 </div>
-                <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.4;">${escapeHtml(notif.message)}</div>
+                <div class="inbox-message">${escapeHtml(notif.message)}</div>
             </div>
             <div>
                 ${!notif.read ? `<button onclick="toggleReadNotif('${notif.id}')" style="background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer;">읽음 표시</button>` : `<span style="font-size: 0.75rem; color: var(--text-secondary);">읽음</span>`}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T05:54:52.956677Z",
+  "generatedAt": "2026-12-10T11:58:06.203477Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -16,7 +16,7 @@
       "sslIssuer": null,
       "domainExpiresAt": null,
       "domainRegistrar": null,
-      "sslDaysLeft": 50,
+      "sslDaysLeft": 49,
       "domainDaysLeft": null
     },
     {
@@ -43,7 +43,7 @@
       "sslIssuer": null,
       "domainExpiresAt": null,
       "domainRegistrar": null,
-      "sslDaysLeft": 67,
+      "sslDaysLeft": 66,
       "domainDaysLeft": null
     },
     {
@@ -133,7 +133,7 @@
       "sslIssuer": null,
       "domainExpiresAt": null,
       "domainRegistrar": null,
-      "sslDaysLeft": 76,
+      "sslDaysLeft": 75,
       "domainDaysLeft": null
     },
     {
@@ -169,7 +169,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-02T15:00:00.000Z",
       "domainRegistrar": null,
-      "sslDaysLeft": 83,
+      "sslDaysLeft": 82,
       "domainDaysLeft": 235
     },
     {
@@ -187,7 +187,7 @@
       "sslIssuer": null,
       "domainExpiresAt": null,
       "domainRegistrar": null,
-      "sslDaysLeft": 50,
+      "sslDaysLeft": 49,
       "domainDaysLeft": null
     },
     {
@@ -196,7 +196,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-07-17T02:21:30.839Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 67,
+      "sslDaysLeft": 66,
       "domainDaysLeft": 218
     }
   ]

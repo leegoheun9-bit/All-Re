@@ -1,4 +1,4 @@
-// scripts/check.js — 28개 사이트의 실제 HTTP 상태 코드와 응답 시간을 측정해 status.json에 기록한다.
+// scripts/check.js — data/sites.json에 등록된 모든 사이트의 실제 HTTP 상태 코드와 응답 시간을 측정해 status.json에 기록한다.
 // GitHub Actions에서 30분마다 실행된다. 서버가 없어도 저장소 안에서 진짜 값(200/404/500)을 얻는 방법.
 // 사용: node scripts/check.js   (의존성 없음, Node 20+ 전역 fetch)
 

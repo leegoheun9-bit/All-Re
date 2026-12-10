@@ -367,6 +367,22 @@ const DEFAULT_SITES = [
         sslExpires: "2027-08-28",
         gaId: "G-ENDINGLOCK"
     },
+    {
+        id: "stayguide",
+        name: "StayGuide (스테이가이드)",
+        url: "https://stayguide-amber.vercel.app",
+        category: "business",
+        status: "active",
+        desc: "외국인 민박·에어비앤비 호스트를 위한 4개국어(한국어·English·日本語·中文) 모바일 게스트 가이드북 생성기. 숙소 정보를 3분 입력하면 게스트용 공유 링크와 객실에 붙이는 A4 QR 포스터를 만들어 줍니다. 서버·DB 없이 가이드가 링크 안에 압축되어 담기고, Pro 요금제는 결제 연동 준비 중입니다.",
+        tags: ["Guest Guide", "Vite", "React", "TypeScript", "QR Poster", "4-Language"],
+        dateAdded: "2026-12-10T05:00:00Z",
+        monthlyRevenue: 0,
+        monthlyVisitors: 0,
+        niche: "Guesthouse Guest Guide & QR Poster",
+        logoIcon: "🧭",
+        founderName: CREATOR_NAME,
+        momGrowth: 0
+    },
     // --- 저장소만 있고 배포 도메인이 확인되지 않은 프로젝트 (상태: 개발 중) ---
     // 상태를 "운영 중"으로 올리지 않습니다. 도메인이 생기면 URL과 상태만 바꿔 주세요.
     {

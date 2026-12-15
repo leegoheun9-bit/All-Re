@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T23:58:40.765176Z",
+  "generatedAt": "2026-12-15T02:56:45.262913Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -25,7 +25,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-01T15:00:00.000Z",
       "domainRegistrar": null,
-      "sslDaysLeft": 78,
+      "sslDaysLeft": 77,
       "domainDaysLeft": 229
     },
     {
@@ -142,7 +142,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-15T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 29,
+      "sslDaysLeft": 28,
       "domainDaysLeft": 244
     },
     {
@@ -151,7 +151,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 30,
+      "sslDaysLeft": 29,
       "domainDaysLeft": 243
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:56:39.588581Z",
+  "generatedAt": "2026-12-16T02:57:57.855320Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -25,7 +25,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-01T15:00:00.000Z",
       "domainRegistrar": null,
-      "sslDaysLeft": 77,
+      "sslDaysLeft": 76,
       "domainDaysLeft": 229
     },
     {
@@ -142,7 +142,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-15T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 28,
+      "sslDaysLeft": 27,
       "domainDaysLeft": 243
     },
     {
@@ -151,16 +151,16 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 29,
+      "sslDaysLeft": 28,
       "domainDaysLeft": 242
     },
     {
       "host": "voiscely.xyz",
-      "sslExpiresAt": "2027-01-12T20:55:55Z",
+      "sslExpiresAt": "2027-03-16T01:21:34Z",
       "sslIssuer": null,
       "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 27,
+      "sslDaysLeft": 89,
       "domainDaysLeft": 242
     },
     {

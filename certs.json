@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:47:31.458Z",
+  "generatedAt": "2026-12-17T11:28:40.344Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -8,7 +8,7 @@
       "domainExpiresAt": "2027-07-22T10:55:15.476Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 66,
-      "domainDaysLeft": 217
+      "domainDaysLeft": 216
     },
     {
       "host": "nakwon-house.vercel.app",
@@ -43,7 +43,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-13T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp.",
-      "sslDaysLeft": 60,
+      "sslDaysLeft": 59,
       "domainDaysLeft": 208
     },
     {
@@ -71,7 +71,7 @@
       "domainExpiresAt": "2027-06-30T10:42:10.608Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 37,
-      "domainDaysLeft": 195
+      "domainDaysLeft": 194
     },
     {
       "host": "magickidsar.com",
@@ -133,7 +133,7 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-04T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 69,
+      "sslDaysLeft": 68,
       "domainDaysLeft": 169
     },
     {
@@ -169,7 +169,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-02T15:00:00.000Z",
       "domainRegistrar": null,
-      "sslDaysLeft": 76,
+      "sslDaysLeft": 75,
       "domainDaysLeft": 228
     },
     {
@@ -196,7 +196,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-17T02:21:30.839Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 60,
+      "sslDaysLeft": 59,
       "domainDaysLeft": 211
     }
   ]

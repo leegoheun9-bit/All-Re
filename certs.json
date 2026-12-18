@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:18:05.192Z",
+  "generatedAt": "2026-12-18T13:13:54.640Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -8,7 +8,7 @@
       "domainExpiresAt": "2027-07-22T10:55:15.476Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 65,
-      "domainDaysLeft": 216
+      "domainDaysLeft": 215
     },
     {
       "host": "nakwon-house.vercel.app",
@@ -16,7 +16,7 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": null,
       "domainRegistrar": null,
-      "sslDaysLeft": 42,
+      "sslDaysLeft": 41,
       "domainDaysLeft": null
     },
     {
@@ -43,7 +43,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-13T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp.",
-      "sslDaysLeft": 59,
+      "sslDaysLeft": 58,
       "domainDaysLeft": 207
     },
     {
@@ -71,7 +71,7 @@
       "domainExpiresAt": "2027-06-30T10:42:10.608Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 36,
-      "domainDaysLeft": 194
+      "domainDaysLeft": 193
     },
     {
       "host": "magickidsar.com",
@@ -97,8 +97,8 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-27T11:50:23.564Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 35,
-      "domainDaysLeft": 191
+      "sslDaysLeft": 34,
+      "domainDaysLeft": 190
     },
     {
       "host": "carevisionai.co.kr",
@@ -113,10 +113,10 @@
       "host": "repurposeai.live",
       "sslExpiresAt": "2027-01-23T12:29:58.000Z",
       "sslIssuer": "Google Trust Services",
-      "domainExpiresAt": "2027-06-28T13:18:24.512Z",
-      "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 36,
-      "domainDaysLeft": 192
+      "domainExpiresAt": null,
+      "domainRegistrar": null,
+      "sslDaysLeft": 35,
+      "domainDaysLeft": null
     },
     {
       "host": "creatorguard.cloud",
@@ -133,7 +133,7 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-04T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 68,
+      "sslDaysLeft": 67,
       "domainDaysLeft": 168
     },
     {
@@ -169,7 +169,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-02T15:00:00.000Z",
       "domainRegistrar": null,
-      "sslDaysLeft": 75,
+      "sslDaysLeft": 74,
       "domainDaysLeft": 227
     },
     {
@@ -187,7 +187,7 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": null,
       "domainRegistrar": null,
-      "sslDaysLeft": 42,
+      "sslDaysLeft": 41,
       "domainDaysLeft": null
     },
     {
@@ -196,7 +196,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-17T02:21:30.839Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 59,
+      "sslDaysLeft": 58,
       "domainDaysLeft": 210
     }
   ]

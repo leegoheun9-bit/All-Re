@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T12:58:40.434Z",
+  "generatedAt": "2026-12-19T17:30:43.207Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -7,7 +7,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-07-22T10:55:15.476Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 64,
+      "sslDaysLeft": 63,
       "domainDaysLeft": 214
     },
     {
@@ -26,7 +26,7 @@
       "domainExpiresAt": "2027-08-01T15:00:00.000Z",
       "domainRegistrar": null,
       "sslDaysLeft": 73,
-      "domainDaysLeft": 225
+      "domainDaysLeft": 224
     },
     {
       "host": "miraistudio.co.kr",
@@ -35,7 +35,7 @@
       "domainExpiresAt": "2027-05-18T15:00:00.000Z",
       "domainRegistrar": null,
       "sslDaysLeft": 52,
-      "domainDaysLeft": 150
+      "domainDaysLeft": 149
     },
     {
       "host": "cartuningai.shop",
@@ -62,7 +62,7 @@
       "domainExpiresAt": "2027-06-25T13:20:19.274Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 84,
-      "domainDaysLeft": 188
+      "domainDaysLeft": 187
     },
     {
       "host": "v-taxflow.cloud",
@@ -70,7 +70,7 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-30T10:42:10.608Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 35,
+      "sslDaysLeft": 34,
       "domainDaysLeft": 192
     },
     {
@@ -79,8 +79,8 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-05-21T16:49:43.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 55,
-      "domainDaysLeft": 153
+      "sslDaysLeft": 54,
+      "domainDaysLeft": 152
     },
     {
       "host": "petpicai.art",
@@ -88,7 +88,7 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-30T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 36,
+      "sslDaysLeft": 35,
       "domainDaysLeft": 193
     },
     {
@@ -106,8 +106,8 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-05-22T15:00:00.000Z",
       "domainRegistrar": null,
-      "sslDaysLeft": 53,
-      "domainDaysLeft": 154
+      "sslDaysLeft": 52,
+      "domainDaysLeft": 153
     },
     {
       "host": "repurposeai.live",
@@ -116,7 +116,7 @@
       "domainExpiresAt": "2027-06-28T13:18:24.512Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 34,
-      "domainDaysLeft": 191
+      "domainDaysLeft": 190
     },
     {
       "host": "creatorguard.cloud",
@@ -151,7 +151,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 87,
+      "sslDaysLeft": 86,
       "domainDaysLeft": 238
     },
     {
@@ -170,7 +170,7 @@
       "domainExpiresAt": "2027-08-02T15:00:00.000Z",
       "domainRegistrar": null,
       "sslDaysLeft": 73,
-      "domainDaysLeft": 226
+      "domainDaysLeft": 225
     },
     {
       "host": "endinglock.life",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T20:29:33.856Z",
+  "generatedAt": "2026-12-19T23:24:34.510Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -52,7 +52,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-20T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 30,
+      "sslDaysLeft": 29,
       "domainDaysLeft": 244
     },
     {
@@ -95,10 +95,10 @@
       "host": "b-globalai.live",
       "sslExpiresAt": "2027-01-22T12:33:05.000Z",
       "sslIssuer": "Google Trust Services",
-      "domainExpiresAt": "2027-06-27T11:50:23.564Z",
-      "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
+      "domainExpiresAt": null,
+      "domainRegistrar": null,
       "sslDaysLeft": 33,
-      "domainDaysLeft": 189
+      "domainDaysLeft": null
     },
     {
       "host": "carevisionai.co.kr",
@@ -178,7 +178,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-28T03:48:00.835Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 39,
+      "sslDaysLeft": 38,
       "domainDaysLeft": 251
     },
     {

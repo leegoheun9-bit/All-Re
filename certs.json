@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T19:29:11.271Z",
+  "generatedAt": "2026-12-20T22:43:56.151Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -52,7 +52,7 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-20T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 29,
+      "sslDaysLeft": 28,
       "domainDaysLeft": 243
     },
     {

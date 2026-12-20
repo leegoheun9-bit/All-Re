@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T19:27:44.786Z",
+  "generatedAt": "2026-12-20T22:41:52.819Z",
   "total": 22,
   "down": 0,
   "sites": [
@@ -9,7 +9,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 965,
+      "ms": 1022,
       "error": null,
       "finalUrl": "https://www.k-portrait.cloud/"
     },
@@ -19,7 +19,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 131,
+      "ms": 319,
       "error": null,
       "finalUrl": "https://nakwon-house.vercel.app/"
     },
@@ -29,7 +29,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 1161,
+      "ms": 2375,
       "error": null,
       "finalUrl": "https://www.aioscore.kr/"
     },
@@ -39,7 +39,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 446,
+      "ms": 526,
       "error": null,
       "finalUrl": "https://miraistudio.co.kr/"
     },
@@ -49,7 +49,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1534,
+      "ms": 1383,
       "error": null,
       "finalUrl": "https://www.cartuningai.shop/"
     },
@@ -59,7 +59,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1562,
+      "ms": 1646,
       "error": null,
       "finalUrl": "https://www.aegissecai.xyz/"
     },
@@ -69,7 +69,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1157,
+      "ms": 780,
       "error": null,
       "finalUrl": "https://echoshadow.life/"
     },
@@ -79,7 +79,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 389,
+      "ms": 618,
       "error": null,
       "finalUrl": "https://v-taxflow.cloud/"
     },
@@ -89,7 +89,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 640,
+      "ms": 225,
       "error": null,
       "finalUrl": "https://magickidsar.com/"
     },
@@ -99,7 +99,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 745,
+      "ms": 659,
       "error": null,
       "finalUrl": "https://petpicai.art/"
     },
@@ -109,7 +109,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 627,
+      "ms": 1145,
       "error": null,
       "finalUrl": "https://b-globalai.live/"
     },
@@ -119,7 +119,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 677,
+      "ms": 1489,
       "error": null,
       "finalUrl": "https://carevisionai.co.kr/"
     },
@@ -129,7 +129,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 500,
+      "ms": 1275,
       "error": null,
       "finalUrl": "https://repurposeai.live/"
     },
@@ -139,7 +139,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 752,
+      "ms": 1330,
       "error": null,
       "finalUrl": "https://creatorguard.cloud/"
     },
@@ -149,7 +149,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1060,
+      "ms": 1130,
       "error": null,
       "finalUrl": "https://nabulaarc.xyz/"
     },
@@ -159,7 +159,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1553,
+      "ms": 1708,
       "error": null,
       "finalUrl": "https://www.pharmgenix.xyz/"
     },
@@ -169,7 +169,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 2908,
+      "ms": 3591,
       "error": null,
       "finalUrl": "https://voxiai.xyz/"
     },
@@ -179,7 +179,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 806,
+      "ms": 631,
       "error": null,
       "finalUrl": "https://voiscely.xyz/"
     },
@@ -189,7 +189,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1169,
+      "ms": 1056,
       "error": null,
       "finalUrl": "https://callock.ai.kr/"
     },
@@ -199,7 +199,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 699,
+      "ms": 1343,
       "error": null,
       "finalUrl": "https://www.endinglock.life/"
     },
@@ -209,7 +209,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 378,
+      "ms": 900,
       "error": null,
       "finalUrl": "https://stayguide-amber.vercel.app/"
     },
@@ -219,7 +219,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 461,
+      "ms": 1255,
       "error": null,
       "finalUrl": "https://all-re.cloud/"
     }

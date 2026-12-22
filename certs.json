@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:56:39.888596Z",
+  "generatedAt": "2026-12-22T14:58:37.784117Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -66,11 +66,11 @@
     },
     {
       "host": "v-taxflow.cloud",
-      "sslExpiresAt": "2027-01-23T16:29:49Z",
+      "sslExpiresAt": "2027-03-22T12:33:39Z",
       "sslIssuer": null,
       "domainExpiresAt": "2027-06-30T10:42:10.608Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 32,
+      "sslDaysLeft": 89,
       "domainDaysLeft": 190
     },
     {
@@ -88,7 +88,7 @@
       "sslIssuer": null,
       "domainExpiresAt": "2027-06-30T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 33,
+      "sslDaysLeft": 32,
       "domainDaysLeft": 190
     },
     {

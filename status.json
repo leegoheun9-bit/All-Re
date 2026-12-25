@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:56:38.297797Z",
+  "generatedAt": "2026-12-25T14:56:27.809051Z",
   "total": 22,
   "down": 0,
   "sites": [
@@ -9,7 +9,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 1340,
+      "ms": 1333,
       "error": null,
       "finalUrl": null
     },
@@ -19,7 +19,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 240,
+      "ms": 83,
       "error": null,
       "finalUrl": null
     },
@@ -29,7 +29,7 @@
       "featured": true,
       "code": 200,
       "ok": true,
-      "ms": 856,
+      "ms": 558,
       "error": null,
       "finalUrl": null
     },
@@ -39,7 +39,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 346,
+      "ms": 344,
       "error": null,
       "finalUrl": null
     },
@@ -49,7 +49,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 1339,
+      "ms": 1259,
       "error": null,
       "finalUrl": null
     },
@@ -59,7 +59,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 821,
+      "ms": 1271,
       "error": null,
       "finalUrl": null
     },
@@ -69,7 +69,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 651,
+      "ms": 535,
       "error": null,
       "finalUrl": null
     },
@@ -79,7 +79,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 532,
+      "ms": 531,
       "error": null,
       "finalUrl": null
     },
@@ -89,7 +89,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 72,
+      "ms": 98,
       "error": null,
       "finalUrl": null
     },
@@ -99,7 +99,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 725,
+      "ms": 564,
       "error": null,
       "finalUrl": null
     },
@@ -109,7 +109,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 893,
+      "ms": 540,
       "error": null,
       "finalUrl": null
     },
@@ -119,7 +119,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 406,
+      "ms": 413,
       "error": null,
       "finalUrl": null
     },
@@ -139,7 +139,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 586,
+      "ms": 717,
       "error": null,
       "finalUrl": null
     },
@@ -149,7 +149,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 556,
+      "ms": 559,
       "error": null,
       "finalUrl": null
     },
@@ -159,7 +159,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 813,
+      "ms": 1181,
       "error": null,
       "finalUrl": null
     },
@@ -169,7 +169,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 3071,
+      "ms": 3151,
       "error": null,
       "finalUrl": null
     },
@@ -179,7 +179,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 575,
+      "ms": 704,
       "error": null,
       "finalUrl": null
     },
@@ -189,7 +189,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 834,
+      "ms": 682,
       "error": null,
       "finalUrl": null
     },
@@ -199,7 +199,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 591,
+      "ms": 711,
       "error": null,
       "finalUrl": null
     },
@@ -209,7 +209,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 195,
+      "ms": 148,
       "error": null,
       "finalUrl": null
     },
@@ -219,7 +219,7 @@
       "featured": false,
       "code": 200,
       "ok": true,
-      "ms": 812,
+      "ms": 627,
       "error": null,
       "finalUrl": null
     }

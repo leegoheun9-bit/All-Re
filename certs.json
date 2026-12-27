@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:25:53.312Z",
+  "generatedAt": "2026-12-27T02:44:57.509Z",
   "hosts": [
     {
       "host": "k-portrait.cloud",
@@ -44,7 +44,7 @@
       "domainExpiresAt": "2027-07-13T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp.",
       "sslDaysLeft": 50,
-      "domainDaysLeft": 199
+      "domainDaysLeft": 198
     },
     {
       "host": "aegissecai.xyz",
@@ -53,7 +53,7 @@
       "domainExpiresAt": "2027-08-20T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 84,
-      "domainDaysLeft": 237
+      "domainDaysLeft": 236
     },
     {
       "host": "echoshadow.life",
@@ -89,7 +89,7 @@
       "domainExpiresAt": "2027-06-30T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 86,
-      "domainDaysLeft": 186
+      "domainDaysLeft": 185
     },
     {
       "host": "b-globalai.live",
@@ -97,7 +97,7 @@
       "sslIssuer": "Google Trust Services",
       "domainExpiresAt": "2027-06-27T11:50:23.564Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 84,
+      "sslDaysLeft": 83,
       "domainDaysLeft": 182
     },
     {
@@ -134,7 +134,7 @@
       "domainExpiresAt": "2027-06-04T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 59,
-      "domainDaysLeft": 160
+      "domainDaysLeft": 159
     },
     {
       "host": "pharmgenix.xyz",
@@ -142,8 +142,8 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-15T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 79,
-      "domainDaysLeft": 232
+      "sslDaysLeft": 78,
+      "domainDaysLeft": 231
     },
     {
       "host": "voxiai.xyz",
@@ -152,7 +152,7 @@
       "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 79,
-      "domainDaysLeft": 231
+      "domainDaysLeft": 230
     },
     {
       "host": "voiscely.xyz",
@@ -160,8 +160,8 @@
       "sslIssuer": "Let's Encrypt",
       "domainExpiresAt": "2027-08-14T23:59:59.000Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
-      "sslDaysLeft": 79,
-      "domainDaysLeft": 231
+      "sslDaysLeft": 78,
+      "domainDaysLeft": 230
     },
     {
       "host": "callock.ai.kr",
@@ -197,7 +197,7 @@
       "domainExpiresAt": "2027-07-17T02:21:30.839Z",
       "domainRegistrar": "Megazone Corp., dba HOSTING.KR",
       "sslDaysLeft": 50,
-      "domainDaysLeft": 202
+      "domainDaysLeft": 201
     }
   ]
 }
